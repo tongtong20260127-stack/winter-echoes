@@ -1,57 +1,107 @@
-# Winter Echoes：GitHub Pages 最简部署指南
+# v1.6 上传到 GitHub Pages 指南
 
-## 1. 创建仓库
+仓库：`tongtong20260127-stack/winter-echoes`
 
-在 GitHub 登录自己的账号，选择 **New repository**：
+## 1. 解压
 
-- Repository name：`winter-echoes`
-- Visibility：**Public**（GitHub Free 的 Pages 需要公开仓库）
-- README：可以不勾选（本压缩包已经包含 README）
-- 点击 **Create repository**
+下载 ZIP 并解压。打开解压后的 `winter-echoes-game` 文件夹。**不要把 ZIP 文件本身上传到仓库**，GitHub Pages 不会自动解压它。
 
-## 2. 一次性上传游戏文件
+## 2. 更新仓库根目录文件
 
-进入新仓库的 Code 页面：
+打开 GitHub 仓库的 `main` 分支根目录，选择 `Add file → Upload files`，上传并提交以下文件：
 
-1. 点击 **Add file → Upload files**。
-2. 解压本压缩包。
-3. 选中解压后目录中的**全部内容**上传（包括 `index.html`、`styles.css`、`app.js`、`assets`、`.nojekyll`；不要只上传外层文件夹）。
-4. 等待上传完成，点击 **Commit changes**。
+- `index.html`
+- `app.js`
+- `styles.css`
+- `README.md`
+- `GITHUB_PAGES_GUIDE.md`
 
-检查仓库首页能直接看到 `index.html`，并且能看到 `assets` 文件夹。
+这些文件要直接位于仓库根目录，不能再套一层 `winter-echoes-game/`。
 
-## 3. 开启 GitHub Pages
+## 3. 补齐 assets 目录
 
-进入仓库 **Settings → Pages**：
+如果仓库里还没有这些目录，可以先用 `Add file → Create new file` 创建占位文件：
 
-- Build and deployment → Source：选择 **Deploy from a branch**
-- Branch：选择 **main**
-- Folder：选择 **/(root)**
-- 点击 **Save**
+- `assets/UPLOAD-HERE.txt`
+- `assets/characters/UPLOAD-HERE.txt`
+- `assets/audio/UPLOAD-HERE.txt`
+- `assets/scenes/UPLOAD-HERE.txt`
 
-等待 GitHub Actions / Pages 完成发布。首次发布可能需要几分钟。
+提交后，GitHub 就会显示这些目录。随后分别进入对应目录，点击 `Add file → Upload files`，上传相应文件。完成后可以删除这些 `UPLOAD-HERE.txt` 占位文件：
 
-## 4. 网站地址
+### `assets/` 根目录
 
-此仓库是 Project site，地址格式为：
+- `favicon.svg`
 
-`https://你的GitHub用户名.github.io/winter-echoes/`
+### `assets/characters/`
 
-如果账号仍是 `tongtong20260127-stack`，则地址是：
+- `zhang-jiacan.png`
+- `hu-dongming.png`
+- `zhang-hanbai.png`
+- `liu-jiaqi.png`
+- `hu-hanyu.png`
+- `tongtong.png`
+
+### `assets/audio/`
+
+- `track-1.mp3`
+- `track-2.mp3`
+
+### `assets/scenes/`
+
+- `activity-room.svg`
+- `archive-room.svg`
+- `campus-winter.svg`
+- `chemistry-lab.svg`
+- `editorial-room.svg`
+- `greenhouse.svg`
+- `physics-hall.svg`
+
+**关键：** 上传每一批文件之前，先进入它们应该所在的目录。不要把所有图片和音频都放在仓库根目录。若整个 `assets` 文件夹拖放时又显示 `This file is hidden`，改用 `choose your files` 逐批选普通文件，不要拖放整个文件夹。文件名大小写和目录层级必须保持一致。
+
+GitHub 官方文档说明，网页端单次最多上传 100 个文件，单个文件上限为 25 MiB；本项目的音频文件均低于该限制。可参考：<https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository>
+
+## 4. 确认目录结构
+
+上传完成后，仓库应当类似这样：
+
+```text
+winter-echoes/
+├── index.html
+├── app.js
+├── styles.css
+├── README.md
+├── GITHUB_PAGES_GUIDE.md
+└── assets/
+    ├── favicon.svg
+    ├── characters/
+    │   ├── zhang-jiacan.png
+    │   ├── hu-dongming.png
+    │   ├── zhang-hanbai.png
+    │   ├── liu-jiaqi.png
+    │   ├── hu-hanyu.png
+    │   └── tongtong.png
+    ├── audio/
+    │   ├── track-1.mp3
+    │   └── track-2.mp3
+    └── scenes/
+        ├── activity-room.svg
+        ├── archive-room.svg
+        ├── campus-winter.svg
+        ├── chemistry-lab.svg
+        ├── editorial-room.svg
+        ├── greenhouse.svg
+        └── physics-hall.svg
+```
+
+## 5. 检查 Pages 设置
+
+在仓库中打开 `Settings → Pages`。将发布来源设为 `Deploy from a branch`，分支选 `main`，目录选 `/(root)`，保存。等 GitHub Pages 完成部署后，访问：
 
 `https://tongtong20260127-stack.github.io/winter-echoes/`
 
-这不是一个全新的独立域名，而是在现有 `用户名.github.io` 域名下增加一个项目路径。GitHub 每个账号通常只有一个 User site，但可以有多个 Project sites。
+如果页面打开但图片或音乐缺失，优先检查第 4 步的目录结构和文件名，不要改动 HTML 中的 `./assets/...` 相对路径。
 
-## 5. 更新游戏
+## 6. 旧版本与存档
 
-以后修改游戏时，在仓库中上传修改后的文件并覆盖旧文件，提交后 Pages 会自动重新发布。
-
-## 注意
-
-- GitHub Pages 是静态托管；本游戏使用 HTML/CSS/JavaScript，无需服务器或数据库。
-- 游戏存档保存在玩家当前浏览器的 localStorage 中，不会自动跨设备同步。
-- 仓库公开，游戏源代码和图片、音乐资源也会公开；不要上传个人隐私或真实账号密码。
-- `styles.css` 中的冬日校园参考背景图仍引用原先的外部图片地址。如果该图片源在某个网络环境下无法访问，页面仍有渐变背景作为后备，但参考图不会显示。
-- 原知识库链接仍指向 `https://tongtong20260127-stack.github.io/`。
-- GitHub Pages 在中国大陆的实际访问稳定性需要用普通家庭宽带和手机流量实测；不能仅凭原知识库可访问就保证新项目路径一定可访问。
+ v1.6 保留原来的 11 章主线、角色支线、知识图鉴、音乐与本地存档。旧存档登录时会自动补上潼潼的默契字段；通常不需要删除账号或清空浏览器存档。
