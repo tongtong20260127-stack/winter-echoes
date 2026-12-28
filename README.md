@@ -42,11 +42,14 @@ python -m http.server 8080
 
 也可以使用 VS Code 的 Live Server 等静态文件服务器。
 
-## 部署到 GitHub Pages（免费静态托管）
+## 部署到 Vercel（不使用 GitHub）
 
-本项目已附带 `.nojekyll` 和 `GITHUB_PAGES_GUIDE.md`。建议新建公开仓库 `winter-echoes`，将本目录中的全部文件直接上传到仓库根目录，再到 **Settings → Pages** 选择 **Deploy from a branch → main → /(root)**。详细步骤见 `GITHUB_PAGES_GUIDE.md`。
+1. 解压本项目，确认 `index.html` 位于项目根目录。
+2. 打开 [Vercel Drop](https://vercel.com/drop)，登录 Vercel 账号。
+3. 将整个 `winter-echoes-game` 文件夹或 ZIP 压缩包拖入页面。
+4. 按页面提示选择项目名称并部署。部署完成后，Vercel 会提供一个可访问的网址。
 
-项目站点地址格式为 `https://你的GitHub用户名.github.io/winter-echoes/`。注意这不是独立的新域名，而是现有 `用户名.github.io` 域名下的项目路径。
+本项目是静态网站，没有构建步骤，也没有 npm 依赖。不要只上传 `index.html`；需要连同 `styles.css`、`app.js` 和整个 `assets` 文件夹一起上传。
 
 ## 登录与存档说明
 
@@ -78,10 +81,18 @@ python -m http.server 8080
 - 音乐音量默认 42%，可在 `app.js` 中调整 `musicPlayer.volume`（范围 0–1）。
 
 
-## v1.5 视觉风格升级
+## v1.5 视觉风格升级（历史版本）
 
 - 全站调整为明亮的冰雪蓝、雪白与玻璃质感视觉体系。
 - 登录页、总览主视觉、剧情舞台采用用户提供的冬日校园插画作为风格参考。
 - 知识图鉴、人物档案、学习记录、弹窗、按钮和导航统一为浅色冰晶 UI。
 - 保留五位角色立绘、扩展剧情、原有本地存档和双曲目循环音乐。
 - 参考图来源：用户提供的 Image to URL 图片链接。
+
+
+## v1.6 更新
+- 新增潼潼男主立绘，并加入 11 章主线、特别篇和人物档案。
+- 增加本地 SVG 场景背景：活动室、资料室、化学实验室、物理展演厅、温室、编辑室与雪夜校园。
+- 人物立绘加入轻微呼吸浮动和切换入场动画；背景加入缓慢视差与雪景动效。
+- 清除依赖外部宣传图的背景引用，避免图片中嵌入姓名/说明文字，也减少外链加载失败。
+- 旧存档会自动补全潼潼的默契字段；原有故事进度、答题记录和音乐设置保留。
