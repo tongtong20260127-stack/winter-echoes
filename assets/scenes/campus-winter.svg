@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="雪夜校园与冬季展演教学楼">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#6c8fc1"/><stop offset=".55" stop-color="#b8d2ed"/><stop offset="1" stop-color="#e8f3ff"/></linearGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#d5e9fb"/><stop offset="1" stop-color="#6289b5"/></linearGradient>
+ <linearGradient id="warm" x2="0" y2="1"><stop stop-color="#fff1c8"/><stop offset="1" stop-color="#eabf85"/></linearGradient>
+ <linearGradient id="snow" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c9def3"/></linearGradient>
+ <linearGradient id="shadow" x2="0" y2="1"><stop stop-color="#314f79" stop-opacity=".05"/><stop offset="1" stop-color="#1c3455" stop-opacity=".55"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="28"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="8"/></filter>
+ <pattern id="snowdots" width="120" height="120" patternUnits="userSpaceOnUse"><circle cx="15" cy="28" r="2" fill="#fff" opacity=".8"/><circle cx="83" cy="76" r="1.7" fill="#fff" opacity=".7"/><circle cx="57" cy="9" r="1.2" fill="#fff" opacity=".6"/></pattern>
+ 
+</defs>
+
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="1190" cy="160" r="165" fill="#fff4df" opacity=".55" filter="url(#blur)"/>
+<path d="M0 470 Q260 350 470 440 T900 420 T1600 390 V900 H0Z" fill="#7897bf" opacity=".45"/>
+<!-- distant campus -->
+<g opacity=".68" fill="#6685ad"><path d="M150 360h360v360H150zM535 300h430v420H535zM990 370h420v350H990z"/><path d="M150 360l180-100 180 100M535 300l215-115 215 115M990 370l205-100 215 100" fill="#8ba8ca"/></g>
+<!-- main school -->
+<g><path d="M270 385h1070v385H270z" fill="#dbe9f7"/><path d="M230 390l575-230 575 230z" fill="#7898bd"/><path d="M760 160h90V82h70v78h82v230H760z" fill="#c7d9ec"/><path d="M785 82h120l-60-68z" fill="#708fb8"/><circle cx="845" cy="115" r="21" fill="#e9f4ff" stroke="#829dbe" stroke-width="6"/>
+<g fill="#f4c985" opacity=".9"><rect x="330" y="445" width="46" height="68" rx="4"/><rect x="330" y="555" width="46" height="68" rx="4"/><rect x="330" y="665" width="46" height="68" rx="4"/><rect x="420" y="445" width="46" height="68" rx="4"/><rect x="420" y="555" width="46" height="68" rx="4"/><rect x="420" y="665" width="46" height="68" rx="4"/><rect x="510" y="445" width="46" height="68" rx="4"/><rect x="510" y="555" width="46" height="68" rx="4"/><rect x="510" y="665" width="46" height="68" rx="4"/><rect x="600" y="445" width="46" height="68" rx="4"/><rect x="600" y="555" width="46" height="68" rx="4"/><rect x="600" y="665" width="46" height="68" rx="4"/><rect x="690" y="445" width="46" height="68" rx="4"/><rect x="690" y="555" width="46" height="68" rx="4"/><rect x="690" y="665" width="46" height="68" rx="4"/><rect x="920" y="445" width="46" height="68" rx="4"/><rect x="920" y="555" width="46" height="68" rx="4"/><rect x="920" y="665" width="46" height="68" rx="4"/><rect x="1010" y="445" width="46" height="68" rx="4"/><rect x="1010" y="555" width="46" height="68" rx="4"/><rect x="1010" y="665" width="46" height="68" rx="4"/><rect x="1100" y="445" width="46" height="68" rx="4"/><rect x="1100" y="555" width="46" height="68" rx="4"/><rect x="1100" y="665" width="46" height="68" rx="4"/><rect x="1190" y="445" width="46" height="68" rx="4"/><rect x="1190" y="555" width="46" height="68" rx="4"/><rect x="1190" y="665" width="46" height="68" rx="4"/><rect x="1280" y="445" width="46" height="68" rx="4"/><rect x="1280" y="555" width="46" height="68" rx="4"/><rect x="1280" y="665" width="46" height="68" rx="4"/></g>
+<g fill="#6c8bb2"><path d="M300 430h1010v18H300zM300 540h1010v18H300zM300 650h1010v18H300z"/></g></g>
+<!-- snow trees -->
+<g fill="#294d79"><path d="M130 660l-70-170 42 18-68-130 46 20-40-105 108 0-40 105 46-20-68 130 42-18zM1450 690l-75-185 48 22-68-136 43 20-37-103h93l-37 103 43-20-68 136 48-22z"/><path d="M70 650h18v130H70zM1440 670h18v130h-18z" fill="#664e49"/></g>
+<g fill="#f7fbff"><path d="M35 458q70-35 140 0l-20 23H55zM1360 478q80-38 160 0l-20 24h-120zM255 388q100-42 190 0l-25 23H280z"/></g>
+<path d="M0 765 Q360 710 720 770 T1600 735V900H0Z" fill="url(#snow)"/><path d="M0 824Q420 770 850 835T1600 810V900H0Z" fill="#edf6ff"/>
+<g stroke="#fff" stroke-width="4" opacity=".5"><path d="M0 786Q350 744 700 790T1600 770" fill="none"/><path d="M0 847Q380 810 810 855T1600 835" fill="none"/></g>
+
+<rect width="1600" height="900" fill="url(#snowdots)" opacity=".62"/>
+</svg>
