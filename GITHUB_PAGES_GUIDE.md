@@ -1,69 +1,18 @@
-# v1.6 上传到 GitHub Pages 指南
+# 《雪落前的回声》v1.9 配音版 — GitHub Pages 上传指南
 
-仓库：`tongtong20260127-stack/winter-echoes`
+目标仓库：`tongtong20260127-stack/winter-echoes`
 
-## 1. 解压
+本包的游戏代码、剧情、样式和全部素材与 Vercel v1.9 配音版保持一致。GitHub Pages 会忽略 `vercel.json`，不影响静态网站运行。
 
-下载 ZIP 并解压。打开解压后的 `winter-echoes-game` 文件夹。**不要把 ZIP 文件本身上传到仓库**，GitHub Pages 不会自动解压它。
+## 一次性上传
 
-## 2. 更新仓库根目录文件
+1. 下载并解压本 ZIP。确认解压后能直接看到 `index.html`、`app.js`、`styles.css` 和 `assets/`，不要再套一层项目文件夹。
+2. 打开 GitHub 仓库 `tongtong20260127-stack/winter-echoes`，切换到 `main` 分支。
+3. 在仓库根目录选择 **Add file → Upload files**，将解压后的项目内容上传并提交。必须保留 `assets/` 下的子目录结构；不要把图片、音频散落到根目录。
+4. 如果网页端不能一次拖入整个文件夹，可先上传根目录文件，再分别进入 `assets/audio/`、`assets/characters/`、`assets/scenes/` 上传对应文件。iPad 上若出现 `This file is hidden`，使用 **choose your files** 选择普通文件，不要拖动文件夹本身。
+5. 进入仓库 **Settings → Pages**，选择 **Deploy from a branch**，分支设为 `main`，目录设为 `/(root)`，保存。
 
-打开 GitHub 仓库的 `main` 分支根目录，选择 `Add file → Upload files`，上传并提交以下文件：
-
-- `index.html`
-- `app.js`
-- `styles.css`
-- `README.md`
-- `GITHUB_PAGES_GUIDE.md`
-
-这些文件要直接位于仓库根目录，不能再套一层 `winter-echoes-game/`。
-
-## 3. 补齐 assets 目录
-
-如果仓库里还没有这些目录，可以先用 `Add file → Create new file` 创建占位文件：
-
-- `assets/UPLOAD-HERE.txt`
-- `assets/characters/UPLOAD-HERE.txt`
-- `assets/audio/UPLOAD-HERE.txt`
-- `assets/scenes/UPLOAD-HERE.txt`
-
-提交后，GitHub 就会显示这些目录。随后分别进入对应目录，点击 `Add file → Upload files`，上传相应文件。完成后可以删除这些 `UPLOAD-HERE.txt` 占位文件：
-
-### `assets/` 根目录
-
-- `favicon.svg`
-
-### `assets/characters/`
-
-- `zhang-jiacan.png`
-- `hu-dongming.png`
-- `zhang-hanbai.png`
-- `liu-jiaqi.png`
-- `hu-hanyu.png`
-- `tongtong.png`
-
-### `assets/audio/`
-
-- `track-1.mp3`
-- `track-2.mp3`
-
-### `assets/scenes/`
-
-- `activity-room.svg`
-- `archive-room.svg`
-- `campus-winter.svg`
-- `chemistry-lab.svg`
-- `editorial-room.svg`
-- `greenhouse.svg`
-- `physics-hall.svg`
-
-**关键：** 上传每一批文件之前，先进入它们应该所在的目录。不要把所有图片和音频都放在仓库根目录。若整个 `assets` 文件夹拖放时又显示 `This file is hidden`，改用 `choose your files` 逐批选普通文件，不要拖放整个文件夹。文件名大小写和目录层级必须保持一致。
-
-GitHub 官方文档说明，网页端单次最多上传 100 个文件，单个文件上限为 25 MiB；本项目的音频文件均低于该限制。可参考：<https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository>
-
-## 4. 确认目录结构
-
-上传完成后，仓库应当类似这样：
+## 最终目录结构
 
 ```text
 winter-echoes/
@@ -72,36 +21,39 @@ winter-echoes/
 ├── styles.css
 ├── README.md
 ├── GITHUB_PAGES_GUIDE.md
+├── VERCEL_DEPLOY_GUIDE.txt
+├── vercel.json
 └── assets/
-    ├── favicon.svg
-    ├── characters/
-    │   ├── zhang-jiacan.png
-    │   ├── hu-dongming.png
-    │   ├── zhang-hanbai.png
-    │   ├── liu-jiaqi.png
-    │   ├── hu-hanyu.png
-    │   └── tongtong.png
+    ├── favicon.png
+    ├── login-hero.jpg
     ├── audio/
     │   ├── track-1.mp3
     │   └── track-2.mp3
+    ├── characters/
+    │   ├── hu-dongming.png
+    │   ├── hu-hanyu.png
+    │   ├── liu-jiaqi.png
+    │   ├── tongtong.png
+    │   ├── zhang-hanbai.png
+    │   └── zhang-jiacan.png
     └── scenes/
-        ├── activity-room.svg
-        ├── archive-room.svg
-        ├── campus-winter.svg
-        ├── chemistry-lab.svg
-        ├── editorial-room.svg
-        ├── greenhouse.svg
-        └── physics-hall.svg
+        ├── activity-room.jpg
+        ├── archive-room.jpg
+        ├── campus-winter.jpg
+        ├── chemistry-lab.jpg
+        ├── editorial-room.jpg
+        ├── greenhouse.jpg
+        └── physics-hall.jpg
 ```
 
-## 5. 检查 Pages 设置
+## 版本说明
 
-在仓库中打开 `Settings → Pages`。将发布来源设为 `Deploy from a branch`，分支选 `main`，目录选 `/(root)`，保存。等 GitHub Pages 完成部署后，访问：
+- 本版为 v1.9 配音与剧情播放模式。
+- 主线、旁白、角色支线对白逐句接入 Web Speech API；角色音色优先按设备可用的中文系统语音分配，并结合音高、语速参数区分。具体音色取决于访问者设备。
+- 剧情界面提供「播放完配音后自动到下一篇」和「手动跳过到下一篇」两种模式。
+- 自动模式在当前台词朗读完成后推进；遇到剧情选择或知识挑战会等待玩家操作。
+- 音乐和游戏进度保存在访问者当前浏览器中。GitHub Pages 是静态托管，不会把不同设备的本地存档自动同步。
 
-`https://tongtong20260127-stack.github.io/winter-echoes/`
+部署后网址通常为：`https://tongtong20260127-stack.github.io/winter-echoes/`
 
-如果页面打开但图片或音乐缺失，优先检查第 4 步的目录结构和文件名，不要改动 HTML 中的 `./assets/...` 相对路径。
-
-## 6. 旧版本与存档
-
- v1.6 保留原来的 11 章主线、角色支线、知识图鉴、音乐与本地存档。旧存档登录时会自动补上潼潼的默契字段；通常不需要删除账号或清空浏览器存档。
+如果页面能打开但图片或音乐缺失，请重点检查 `assets` 的目录层级与文件名是否保持原样。
