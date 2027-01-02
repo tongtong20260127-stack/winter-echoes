@@ -1,5 +1,5 @@
-/* Winter Echoes v1.11 offline image cache. Scope-safe for Vercel and GitHub Pages. */
-const VERSION = 'v1.11';
+/* Winter Echoes v1.12 offline image cache. Scope-safe for Vercel and GitHub Pages. */
+const VERSION = 'v1.12';
 const SHELL_CACHE = `winter-echoes-shell-${VERSION}`;
 const IMAGE_CACHE = `winter-echoes-images-${VERSION}`;
 const BASE_URL = new URL('./', self.registration.scope);

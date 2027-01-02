@@ -246,3 +246,29 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opac
     backdrop-filter: none !important;
   }
 }
+
+
+/* v1.12 tablet rendering path: prioritize stable frame rate over decorative motion. */
+@media (max-width: 1024px), (hover: none) and (pointer: coarse) {
+  .game-screen { background-attachment: scroll !important; }
+  .start-bg, .start-snow, .start-snow-b,
+  .scene-snow, .scene-lights, .scene-grain,
+  .hero-card, .novel-stage, .character-art img,
+  .scene-character img, .scene-photo img {
+    animation: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+  .start-bg { transform: none !important; }
+  .scene-snow, .scene-lights, .scene-grain { display: none !important; }
+  .novel-stage:after { mix-blend-mode: normal !important; opacity: .08 !important; }
+  .scene-character, .scene-character img { filter: none !important; }
+  .scene-character img { transform: none !important; }
+  .scene-photo img, .scene-photo img.scene-bg-layer { transform: none !important; }
+  .dialogue-panel, .sidebar, .hero-stamp, .start-brand-mark,
+  .splash-music-toggle, .metric-card, .atlas-card, .record-box,
+  .profile-card, .interaction-panel, .subject-mini, .character-card {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}

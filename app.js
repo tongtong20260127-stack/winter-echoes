@@ -687,7 +687,7 @@
     $('view-'+view)?.classList.add('active-view');
     document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
     if(view==='home')renderHome(); if(view==='story')renderStory(); if(view==='atlas')renderAtlas(); if(view==='characters')renderCharacters(); if(view==='records')renderRecords();
-    window.scrollTo({top:0,behavior:'smooth'});
+    window.scrollTo(0,0);
   }
   document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view)));
   $('start-game-button').addEventListener('click',()=>{
@@ -731,12 +731,17 @@
     if(!profile)return; const name=profile.username; $('user-label').textContent=name; $('user-avatar').textContent=name.slice(0,1).toUpperCase(); $('profile-name').textContent=name; $('profile-avatar').textContent=name.slice(0,1).toUpperCase(); $('welcome-name').textContent=name;
     renderHome();
   }
-  function renderHome(){
+  function renderHome({skipSideStories=false}={}){
     if(!profile)return;const p=currentProgress(),s=stats();$('stat-score').textContent=s.points;$('stat-correct').textContent=s.answered?s.accuracy+'%':'—';$('home-points').textContent=s.points;$('home-accuracy').textContent=s.answered?s.accuracy+'%':'—';$('home-bonds').textContent=s.bonds;
     const percent=p.completed?100:Math.round((p.sceneIndex+(p.lineIndex/(scenes[Math.min(p.sceneIndex,scenes.length-1)]?.lines.length||1)))/scenes.length*100);
     $('story-percent').textContent=percent+'%';$('story-progress-bar').style.width=percent+'%';
-    $('home-subjects').innerHTML=[['📐','数学','椭圆 · 概率 · 几何'],['⚛','物理','运动 · 力学 · 电磁'],['⚗','化学','反应原理 · 结构'],['🧬','生物','细胞 · 稳态 · 遗传'],['A','英语','词汇 · 语法 · 阅读']].map(x=>`<div class="subject-mini"><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join('');
-    $('continue-story').innerHTML=p.completed?'重温故事 <span>↻</span>':'继续故事 <span>→</span>';renderSideStories();
+    const subjects=$('home-subjects');
+    if(subjects&&!subjects.dataset.initialized){
+      subjects.innerHTML=[['📐','数学','椭圆 · 概率 · 几何'],['⚛','物理','运动 · 力学 · 电磁'],['⚗','化学','反应原理 · 结构'],['🧬','生物','细胞 · 稳态 · 遗传'],['A','英语','词汇 · 语法 · 阅读']].map(x=>`<div class="subject-mini"><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join('');
+      subjects.dataset.initialized='true';
+    }
+    $('continue-story').innerHTML=p.completed?'重温故事 <span>↻</span>':'继续故事 <span>→</span>';
+    if(!skipSideStories)renderSideStories();
   }
   function renderStory(){
     if(!profile)return;const p=currentProgress();const ending=$('ending-panel');const stage=$('novel-stage');const choicePanel=$('choice-panel');const quizPanel=$('quiz-panel');const footer=document.querySelector('.story-footer');
@@ -772,7 +777,10 @@
         $('dialogue-panel').classList.add('hidden');quizPanel.classList.add('hidden');choicePanel.classList.remove('hidden');renderChoices(scene);
       }
     }
-    renderHome();renderSideStories();
+    // Story dialogue advances frequently. Do not rebuild the six side-story cards
+    // (and their portrait images) for every line; refresh them only at chapter entry.
+    renderHome({skipSideStories:true});
+    if(p.lineIndex===0)renderSideStories();
   }
   function renderStoryQuiz(scene,phase){
     const q=questionById[scene.quizId];$('quiz-topic').textContent=q.label;$('quiz-progress-fill').style.width=(Math.min(100,(Object.keys(currentProgress().storyAnswerMap).length+1)/Math.max(1,scenes.filter(x=>x.quizId).length)*100))+'%';$('quiz-question').textContent=q.title;$('quiz-context').textContent=q.context;
