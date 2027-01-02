@@ -1,16 +1,16 @@
-《雪落前的回声》v1.13 三语版上传说明
+WINTER ECHOES v1.14 更新说明
 
-GitHub Pages：
+本版修复：
+1. 切换中文 / English / 日本語后，当前正在浏览的界面会立即重绘，不必翻到下一句或下一页。切换时保留当前章节、台词位置、支线阶段和练习状态。
+2. 修复侧栏导航标签被 CSS 限制为 18px 导致逐字竖排的问题；恢复图标 + 横向文字 + 右侧栏目缩写的横排样式，并为 iPad 横屏增加适配宽度。
+3. Service Worker 升级为 v1.14，脚本和样式 URL 增加版本号，避免 iPad Safari 继续使用旧缓存。
+
+GitHub Pages 更新步骤：
 1. 解压 ZIP。
-2. 把解压目录里的全部文件和 assets 文件夹上传到仓库 main 分支根目录，选择覆盖同名文件。
-3. 特别确认 locales-content.js 和 locales-ui.js 也上传了；不要只上传 app.js。
-4. 保留 assets/audio、assets/characters、assets/scenes 目录结构。
-5. 等 GitHub Pages 部署完成后，重新打开网站。首次更新请保持联网并刷新一次。
+2. 打开仓库 tongtong20260127-stack/winter-echoes 的 main 分支根目录。
+3. 上传并覆盖 ZIP 内全部文件和 assets 文件夹，保留目录结构。不要只上传 app.js 或 styles.css。
+4. 等待 GitHub Pages 部署完成后，在 iPad Safari 重新载入网页。若仍看到旧页面，关闭该站点标签页后重新打开；新版 Service Worker 会清理 v1.13 缓存。
 
-Vercel：
-将解压后的整个文件夹（或 ZIP）作为一个静态项目部署；不要单独上传 index.html。无需构建命令。
+Vercel：将解压后的项目根目录整体重新部署即可。
 
-语言：启动页和游戏顶部都可切换中文 / English / 日本語。原有本地存档结构保留。
-语音：程序会请求当前语言的系统语音（中文 zh-CN、英语 en-US、日语 ja-JP）。声音取决于设备是否安装对应语音；若没有，系统可能回退或无法朗读该语种。
-
-注意：不要清除浏览器网站数据，以免删除本机保存的玩家档案和进度。
+此版本不更改账号、存档结构、剧情数据或媒体资源。静态检查会在交付前完成；实际 iPad Safari 现场表现仍需在目标设备确认。

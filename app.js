@@ -31,6 +31,7 @@
     document.querySelectorAll('.interaction-kicker').forEach(el=>{if(!el.dataset.sourceText)el.dataset.sourceText=el.textContent.trim();el.textContent=t(el.dataset.sourceText);});
     document.querySelectorAll('.atlas-total span').forEach(el=>{if(!el.dataset.sourceText)el.dataset.sourceText=el.textContent.trim();el.textContent=t(el.dataset.sourceText);});
     document.documentElement.lang=currentLanguage==='en'?'en':currentLanguage==='ja'?'ja':'zh-CN';
+    document.documentElement.dataset.language=currentLanguage;
     document.title=currentLanguage==='en'?'Winter Echoes':currentLanguage==='ja'?'雪が降る前のこだま':'雪落前的回声';
     const visualTitle=currentLanguage==='en'?'Winter<br><em>Echoes</em>':currentLanguage==='ja'?'雪が降る前の<br><em>こだま</em>':'雪落前的<br><em>回声</em>';
     document.querySelectorAll('.start-title,.auth-copy h1,.hero-content h1').forEach(el=>el.innerHTML=visualTitle);
@@ -1087,24 +1088,66 @@
     const sidePhase=$('side-story-modal').dataset.phase||'dialogue';
     const practiceOpen=!$('practice-modal').classList.contains('hidden');
     const practiceQid=activePractice?.qid||null;
-    if(language===currentLanguage){$('language-select').value=language;$('language-select-start').value=language;return;}
+    const activeView=document.querySelector('.view.active-view')?.id||'view-home';
+    if(language===currentLanguage){
+      ['language-select','language-select-start'].forEach(id=>{const el=$(id);if(el)el.value=language;});
+      return;
+    }
+
+    // Commit the locale first, then synchronously redraw the visible screen.
+    // Doing this in the same event turn avoids waiting for the next story/page action.
     stopSpeech();
-    currentLanguage=language;localStorage.setItem(LANGUAGE_KEY,language);
-    refreshSpeechVoices();applyStaticLocale();updateMusicButton();updateSpeechControls('配音待命');
+    currentLanguage=language;
+    try{localStorage.setItem(LANGUAGE_KEY,language);}catch(_){/* language still changes for this session */}
+    ['language-select','language-select-start'].forEach(id=>{const el=$(id);if(el)el.value=language;});
+    refreshSpeechVoices();
+    applyStaticLocale();
+    updateMusicButton();
+    updateSpeechControls('配音待命');
+
     if(!$('auth-screen').classList.contains('hidden'))setAuthMode(authMode);
     if(profile){
-      renderAll();renderHome();renderAtlas(currentAtlasFilter);renderCharacters();renderRecords();
-      const activeView=document.querySelector('.view.active-view')?.id;
+      renderAll(); // refresh player chrome and summary counters
       if(activeView==='view-story')renderStory();
+      else if(activeView==='view-atlas')renderAtlas(currentAtlasFilter);
+      else if(activeView==='view-characters')renderCharacters();
+      else if(activeView==='view-records')renderRecords();
+      // The home view was refreshed by renderAll().
+
       if(sideOpen&&sideId){
         const source=sideStories.find(item=>item.id===sideId);
-        if(source){activeSideStory=localizedSideStory(source);$('side-story-modal').classList.remove('hidden');if(sidePhase==='choice'){stopSpeech();renderSideStoryChoice();}else{ $('side-story-modal').dataset.phase='dialogue';renderSideStoryLine(); }}
+        if(source){
+          activeSideStory=localizedSideStory(source);
+          $('side-story-modal').classList.remove('hidden');
+          if(sidePhase==='choice'){
+            $('side-story-modal').dataset.phase='choice';
+            renderSideStoryChoice();
+          }else{
+            $('side-story-modal').dataset.phase='dialogue';
+            renderSideStoryLine();
+          }
+        }
       }
     }
     if(practiceOpen&&practiceQid)startPractice(practiceQid,true);
+
+    // Apply static chrome last so newly rebuilt elements cannot leave old labels behind.
+    applyStaticLocale();
+    updateMusicButton();
+    // Safari/iPad can paint the native select before the page's DOM update; this
+    // second lightweight pass guarantees the selected locale is reflected on screen.
+    requestAnimationFrame(()=>{
+      if(currentLanguage!==language)return;
+      applyStaticLocale();
+      updateMusicButton();
+    });
   }
-  $('language-select').addEventListener('change',e=>setLanguage(e.target.value));
-  $('language-select-start').addEventListener('change',e=>setLanguage(e.target.value));
+  const onLanguageSelected=e=>setLanguage(e.currentTarget.value);
+  ['language-select','language-select-start'].forEach(id=>{
+    const el=$(id);if(!el)return;
+    el.addEventListener('input',onLanguageSelected);
+    el.addEventListener('change',onLanguageSelected);
+  });
   function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 
   applyStaticLocale();refreshSpeechVoices();renderAtlas('all');renderCharacters();setAuthMode('login');trySession();updateMusicButton();
