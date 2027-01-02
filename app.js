@@ -6,6 +6,124 @@
   const SESSION_KEY = 'winterEchoes.session.v1';
   const MUSIC_KEY = 'winterEchoes.musicEnabled.v1';
   const $ = (id) => document.getElementById(id);
+  const LANGUAGE_KEY = 'winterEchoes.language.v1';
+  let currentLanguage = ['zh','en','ja'].includes(localStorage.getItem(LANGUAGE_KEY)) ? localStorage.getItem(LANGUAGE_KEY) : 'zh';
+  const localePack = () => currentLanguage === 'zh' ? null : (window.WE_CONTENT?.[currentLanguage] || null);
+  const uiPack = () => window.WE_UI?.[currentLanguage] || {};
+  function t(value){
+    if(currentLanguage==='zh' || value==null) return value == null ? '' : String(value);
+    const key=String(value); return uiPack()[key] || key;
+  }
+  function languageTag(){ return currentLanguage==='en'?'en-US':currentLanguage==='ja'?'ja-JP':'zh-CN'; }
+  function languageName(){ return currentLanguage==='en'?'English':currentLanguage==='ja'?'日本語':'中文'; }
+  function localCharacterName(id){
+    const data=localePack()?.names;
+    if(data && data[id]) return data[id];
+    return ({jiacan:'小灿',dongming:'西鸟',hanbai:'小柏',jiaqi:'小祺',hanyu:'涵予',tongtong:'潼潼'})[id] || '旁白';
+  }
+  function localSpeaker(line){
+    if(currentLanguage==='zh') return line?.speaker || '旁白';
+    const role=line?.char || ({'旁白':'narrator','你':'you','小灿':'jiacan','西鸟':'dongming','小柏':'hanbai','小祺':'jiaqi','涵予':'hanyu','潼潼':'tongtong'})[line?.speaker];
+    return localePack()?.names?.[role] || line?.speaker || localePack()?.names?.narrator || 'Narrator';
+  }
+  function setLocalizedText(selector, zhText){ const el=document.querySelector(selector); if(el) el.textContent=t(zhText); }
+  function applyStaticLocale(){
+    document.querySelectorAll('.interaction-kicker').forEach(el=>{if(!el.dataset.sourceText)el.dataset.sourceText=el.textContent.trim();el.textContent=t(el.dataset.sourceText);});
+    document.querySelectorAll('.atlas-total span').forEach(el=>{if(!el.dataset.sourceText)el.dataset.sourceText=el.textContent.trim();el.textContent=t(el.dataset.sourceText);});
+    document.documentElement.lang=currentLanguage==='en'?'en':currentLanguage==='ja'?'ja':'zh-CN';
+    document.title=currentLanguage==='en'?'Winter Echoes':currentLanguage==='ja'?'雪が降る前のこだま':'雪落前的回声';
+    const visualTitle=currentLanguage==='en'?'Winter<br><em>Echoes</em>':currentLanguage==='ja'?'雪が降る前の<br><em>こだま</em>':'雪落前的<br><em>回声</em>';
+    document.querySelectorAll('.start-title,.auth-copy h1,.hero-content h1').forEach(el=>el.innerHTML=visualTitle);
+    setLocalizedText('.welcome-row .eyebrow','12月18日 · 校园展演');
+    setLocalizedText('.hero-kicker','主线故事 · 第一季');
+    setLocalizedText('.hero-stamp b','档案');
+    setLocalizedText('.hero-bottom span:nth-child(1)','序章 — 第05章');
+    setLocalizedText('.hero-bottom span:nth-child(2)','5项知识挑战');
+    setLocalizedText('.hero-bottom span:nth-child(3)','分支故事');
+    setLocalizedText('#view-atlas .eyebrow','知识图鉴');
+    setLocalizedText('#view-characters .eyebrow','人物档案');
+    setLocalizedText('#view-records .eyebrow','玩家日志');
+    setLocalizedText('.side-story-section .eyebrow','角色路线 · 支线故事');
+    ['language-select','language-select-start'].forEach(id=>{const el=$(id);if(el)el.value=currentLanguage;});
+    setLocalizedText('#start-subtitle','在初雪降临之前，与你一同寻找遗失的记忆。');
+    setLocalizedText('.start-button-label','启动游戏');
+    setLocalizedText('#start-hint','点击屏幕开始 · 按下启动按钮');
+    const startScreen=$('start-screen');if(startScreen)startScreen.setAttribute('aria-label',t('游戏启动界面'));
+    setLocalizedText('.start-kicker','冬日故事 · 2026');
+    setLocalizedText('.auth-copy .eyebrow','知识与协作的故事');
+    setLocalizedText('.auth-art-caption span:nth-child(1)','第01章');
+    setLocalizedText('.auth-art-caption span:nth-child(2)','冬日档案');
+    setLocalizedText('.auth-art-caption span:nth-child(3)','12.18 — 12.24');
+    setLocalizedText('.auth-divider span','本地存档');
+    setLocalizedText('.nav-label','主菜单');
+    setLocalizedText('.topbar .brand-button small','雪落前的回声');
+    setLocalizedText('.brand-lockup small','冬日档案 · 原创故事游戏');
+    setLocalizedText('.start-brand small','原创视觉小说');
+    setLocalizedText('.start-footer span:nth-child(1)','冬日档案');
+    setLocalizedText('.start-footer span:nth-child(2)','知识 · 记忆 · 联结');
+    setLocalizedText('.start-footer span:nth-child(3)','© 2026 雪落前的回声');
+    setLocalizedText('.dialogue-mark','冬日档案');
+    setLocalizedText('.side-story-visual-caption b','冬日档案');
+    setLocalizedText('.ending-overline','雪落前的回声');
+    ['language-select','language-select-start'].forEach(id=>{const el=$(id);if(el)el.setAttribute('aria-label',t('语言'));});
+    setLocalizedText('#user-label','玩家');setLocalizedText('#profile-name','玩家');
+    setLocalizedText('.mobile-brand span:last-child','雪落前的回声');
+    setLocalizedText('#auth-lead','十二月，校园里最后一场冬季展演即将开始。五位同伴与男主潼潼、一份遗失的档案，以及等待被重新点亮的知识。');
+    setLocalizedText('#auth-bottom-note','原创视觉小说 × 跨学科知识挑战');
+    setLocalizedText('label[for="player-name"]','玩家昵称');
+    setLocalizedText('label[for="player-pass"]','游戏口令');
+    if($('player-name'))$('player-name').placeholder=t('输入游戏昵称');
+    if($('player-pass'))$('player-pass').placeholder=t('至少 6 位字符');
+    setLocalizedText('.form-hint','档案仅保存在当前浏览器中。请勿使用现实账户密码。');
+    setLocalizedText('.privacy-note','这是无需服务器账号系统的本地试玩版。更换浏览器或设备不会自动同步存档。');
+    setLocalizedText('.auth-footer','雪落前的回声 · 版本 1.13 © 2027');
+    setLocalizedText('.auth-copy .auth-lead','十二月，校园里最后一场冬季展演即将开始。五位同伴与男主潼潼、一份遗失的档案，以及等待被重新点亮的知识。');
+    const save=document.querySelector('.save-indicator'); if(save)save.innerHTML='<i></i> '+escapeHtml(t('本地存档'));
+    const sound=$('sound-button'); if(sound){sound.title=t('动态雪景效果开关');sound.setAttribute('aria-label',t('动态雪景效果开关'));}
+    const rank=$('profile-rank'); if(rank)rank.textContent=t('冬日见习记录员');
+    setLocalizedText('.profile-stats > div:nth-child(1) span','知识点');setLocalizedText('.profile-stats > div:nth-child(2) span','正确率');
+    setLocalizedText('.progress-label > span','故事进度');
+    document.querySelectorAll('.nav-name').forEach((el,i)=>{const keys=['总览','故事章节','知识图鉴','人物档案','学习记录'];el.textContent=t(keys[i]);});
+    document.querySelectorAll('.nav-item small').forEach((el,i)=>{const keys=['HOME','STORY','ATLAS','CAST','RECORDS'];el.textContent=t(keys[i]);});
+    setLocalizedText('#sidebar-quote','“重要的不是把答案背下来，而是找到它们彼此连接的方式。”');
+    const logout=$('logout-button');if(logout)logout.innerHTML='↪ '+t('退出当前档案');
+    setLocalizedText('#player-file-label','玩家档案');
+    setLocalizedText('#home-intro','冬日的篇章还在继续。准备好和大家一起整理那份遗失的档案了吗？');
+    setLocalizedText('#weather-text','校园 · 初雪将至');
+    setLocalizedText('#hero-description','六位伙伴，一场展演，一份等待被拼合的知识档案。在故事的分岔处作出选择，用所学点亮冬日。');
+    setLocalizedText('.welcome-row h2','欢迎回来，');
+    const h2=document.querySelector('.welcome-row h2'); if(h2){const span=$('welcome-name');if(span){h2.textContent=t('欢迎回来，');h2.appendChild(document.createTextNode(''));h2.appendChild(span);h2.appendChild(document.createTextNode(currentLanguage==='zh'?'。':currentLanguage==='ja'?'。':'!'));}}
+    const sectionHeadings=document.querySelectorAll('#view-home .section-heading h3'); if(sectionHeadings[0])sectionHeadings[0].textContent=t('本次旅程');if(sectionHeadings[1])sectionHeadings[1].textContent=t('知识领域');
+    const homeTextButtons=document.querySelectorAll('#view-home .section-heading .text-button');if(homeTextButtons[0])homeTextButtons[0].textContent=t('查看全部记录')+' →';if(homeTextButtons[1])homeTextButtons[1].textContent=t('打开知识图鉴')+' →';
+    const metricLabels=document.querySelectorAll('#view-home .metric-card > span');['已掌握知识点','答题正确率','团队默契'].forEach((k,i)=>{if(metricLabels[i])metricLabels[i].textContent=t(k);});
+    const metricSubs=document.querySelectorAll('#view-home .metric-card > small');['通过答题获得','基于已完成挑战','来自故事中的协作选择'].forEach((k,i)=>{if(metricSubs[i])metricSubs[i].textContent=t(k);});
+    const speechLabel=document.querySelectorAll('.speech-mode-label');speechLabel.forEach(el=>el.textContent=t('配音模式'));
+    document.querySelectorAll('.dialogue-hint').forEach(el=>el.textContent=t('可在两种模式间随时切换'));
+    document.querySelectorAll('[data-speech-mode="auto"]').forEach(el=>el.textContent=t('播放完配音后自动到下一篇'));
+    document.querySelectorAll('[data-speech-mode="manual"]').forEach(el=>el.textContent=t('手动跳过到下一篇'));
+    setLocalizedText('#choice-panel .interaction-kicker','你的决定');
+    setLocalizedText('#story-footer span:nth-child(1)','自动保存已开启');setLocalizedText('#story-footer span:nth-child(2)','主线共 11 章 · 答题与选择会影响结局');
+    setLocalizedText('#restart-story','重新开始本章 ↺');
+    setLocalizedText('.side-story-section h3','角色支线');
+    setLocalizedText('.side-story-section .muted','在主线推进过程中逐步解锁。每段支线都有独立事件、选择与知识札记。');
+    setLocalizedText('#ending-home','返回总览');setLocalizedText('#ending-replay','重新体验故事');
+    setLocalizedText('#view-atlas h2','知识图鉴');setLocalizedText('#view-atlas .page-heading .muted','把故事里遇见的知识点整理成可以反复查阅的地图。');
+    const filterNames=['全部领域','数学','物理','化学','生物','英语','语文','历史','地理','政治'];document.querySelectorAll('#atlas-filters [data-filter]').forEach((el,i)=>el.textContent=t(filterNames[i]));
+    setLocalizedText('#source-note-title','与原知识库相连');setLocalizedText('#source-note-copy','图鉴中的“查看原笔记”会打开你的 Tong\'s Knowledge Base 对应知识页。题目与讲解为本游戏原创整理。');setLocalizedText('.source-note a','打开知识库首页');
+    setLocalizedText('#view-characters h2','人物档案');setLocalizedText('#view-characters .page-heading .muted','五位同伴与男主潼潼，各自带来一种看待问题的方式。');setLocalizedText('#character-footnote','以上人物均为本游戏原创虚构角色。故事中的关系以同学情谊、团队协作与共同成长为主。');
+    setLocalizedText('#view-records h2','学习记录');setLocalizedText('#view-records .page-heading .muted','每一次作答，都会成为下一次理解的起点。');setLocalizedText('#export-records','导出学习记录 ↓');
+    const recordLabels=document.querySelectorAll('.records-overview article span');['已完成挑战','答对题目','累计知识点','团队默契'].forEach((k,i)=>{if(recordLabels[i])recordLabels[i].textContent=t(k);});
+    setLocalizedText('#view-records .record-box:first-child h3','错题回看');setLocalizedText('#view-records .record-box:nth-child(2) h3','团队默契');
+    setLocalizedText('.danger-zone strong','重置本地进度');setLocalizedText('.danger-zone p','只清除当前玩家的故事和答题记录，不会删除账号档案。');setLocalizedText('#reset-progress','重置进度');
+    setLocalizedText('#practice-title','快速练习');setLocalizedText('#practice-another','再来一题');setLocalizedText('#practice-done','完成');setLocalizedText('#practice-close','×');
+    setLocalizedText('#feedback-link','在知识库中查看本节内容 ↗');setLocalizedText('#practice-feedback-link','打开知识原笔记 ↗');
+    setLocalizedText('.side-story-knowledge > span','知识札记');
+    setLocalizedText('.side-story-count','已完成');
+    setLocalizedText('.source-note a','打开知识库首页');
+    setLocalizedText('.records-columns .record-box:nth-child(2) .box-heading > span','团队协作');
+    const sideClose=$('side-story-close');if(sideClose)sideClose.setAttribute('aria-label',t('关闭'));
+    document.querySelectorAll('[aria-label="剧情配音模式"],[aria-label="选择配音推进方式"],[aria-label="支线剧情配音模式"]').forEach(el=>el.setAttribute('aria-label',t('配音模式')));
+  }
   // Register early so image caching can start warming before the player enters a story.
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
@@ -181,16 +299,16 @@
     if(button){
       button.textContent = musicEnabled ? '♫' : '♪̸';
       button.setAttribute('aria-pressed', String(musicEnabled));
-      button.setAttribute('aria-label', musicEnabled ? '关闭背景音乐' : '开启背景音乐');
-      button.title = musicEnabled ? '背景音乐：开启（点击关闭）' : '背景音乐：关闭（点击开启）';
+      button.setAttribute('aria-label', musicEnabled ? t('关闭背景音乐') : t('开启背景音乐'));
+      button.title = musicEnabled ? t('背景音乐：开启（点击关闭）') : t('背景音乐：关闭（点击开启）');
       button.classList.toggle('music-muted', !musicEnabled);
     }
     const splashButton = $('splash-music-toggle');
     if(splashButton){
-      splashButton.innerHTML = musicEnabled ? '♫ <span>音乐开启</span>' : '♪̸ <span>音乐关闭</span>';
+      splashButton.innerHTML = musicEnabled ? '♫ <span>'+t('音乐开启')+'</span>' : '♪̸ <span>'+t('音乐关闭')+'</span>';
       splashButton.setAttribute('aria-pressed', String(musicEnabled));
-      splashButton.setAttribute('aria-label', musicEnabled ? '关闭背景音乐' : '开启背景音乐');
-      splashButton.title = musicEnabled ? '背景音乐：开启' : '背景音乐：关闭';
+      splashButton.setAttribute('aria-label', musicEnabled ? t('关闭背景音乐') : t('开启背景音乐'));
+      splashButton.title = musicEnabled ? t('背景音乐：开启（点击关闭）') : t('背景音乐：关闭（点击开启）');
       splashButton.classList.toggle('is-muted', !musicEnabled);
     }
   }
@@ -248,7 +366,9 @@
   function refreshSpeechVoices(){
     if(!speechSynth)return;
     const available=speechSynth.getVoices?speechSynth.getVoices():[];
-    speechVoices=available.filter(v=>/^(zh|cmn)([_-]|$)/i.test(v.lang||''));
+    const prefix=currentLanguage==='en'?'en':currentLanguage==='ja'?'ja':'zh|cmn';
+    const voicePattern=currentLanguage==='zh'?/^(zh|cmn)([_-]|$)/i:new RegExp('^'+prefix+'([_-]|$)','i');
+    speechVoices=available.filter(v=>voicePattern.test(v.lang||''));
     speechVoices=speechVoices.slice().sort((a,b)=>Number(b.localService)-Number(a.localService)||a.name.localeCompare(b.name));
     const used=new Set();const assignments={};
     for(const role of speechRoleOrder){
@@ -272,9 +392,9 @@
   function updateDialogueActionButtons(){
     const automatic=speechMode==='auto';
     const main=$('next-line');
-    if(main){main.innerHTML=automatic?'配音结束后自动继续 <span>…</span>':'手动跳过到下一篇 <span>↓</span>';main.disabled=automatic;main.setAttribute('aria-disabled',String(automatic));}
+    if(main){main.innerHTML=automatic?t('配音结束后自动继续')+' <span>…</span>':t('手动跳过到下一篇')+' <span>↓</span>';main.disabled=automatic;main.setAttribute('aria-disabled',String(automatic));}
     const side=$('side-story-next');
-    if(side){side.textContent=automatic?'配音结束后自动继续…':'手动跳过到下一篇 →';side.disabled=automatic;side.setAttribute('aria-disabled',String(automatic));}
+    if(side){side.textContent=automatic?t('配音结束后自动继续')+'…':t('手动跳过到下一篇')+' →';side.disabled=automatic;side.setAttribute('aria-disabled',String(automatic));}
   }
   function updateSpeechControls(status){
     document.querySelectorAll('[data-speech-mode]').forEach(button=>{
@@ -283,8 +403,9 @@
       button.setAttribute('aria-pressed',String(selected));
     });
     if(status!==undefined){
-      if($('speech-status'))$('speech-status').textContent=status;
-      if($('side-speech-status'))$('side-speech-status').textContent=status;
+      const localizedStatus=String(status).replace('正在配音',t('正在配音')).replace('等待配音',t('等待配音')).replace('配音结束',t('配音结束')).replace('配音已停止',t('配音已停止')).replace('当前浏览器不支持系统配音',t('当前浏览器不支持系统配音')).replace('配音不可用，按文本时长继续',t('配音不可用，按文本时长继续')).replace('配音受限',t('配音受限')).replace('配音启动失败',t('配音启动失败')).replace('配音待命',t('配音待命')).replace('未检测到对应语言的系统语音',t('未检测到对应语言的系统语音')).replace('手动跳过到下一篇',t('手动跳过到下一篇')).replace('播放完配音后自动到下一篇',t('播放完配音后自动到下一篇'));
+      if($('speech-status'))$('speech-status').textContent=localizedStatus;
+      if($('side-speech-status'))$('side-speech-status').textContent=localizedStatus;
       const speaking=String(status).startsWith('正在配音');
       $('dialogue-panel')?.classList.toggle('is-speaking',speaking&&activeSpeechOwner==='main');
       $('side-story-dialogue')?.classList.toggle('is-speaking',speaking&&activeSpeechOwner==='side');
@@ -307,6 +428,7 @@
     }
   }
   function roleForLine(line){
+    if(line?.voiceRole&&speechModeProfiles[line.voiceRole])return line.voiceRole;
     if(line?.char&&speechModeProfiles[line.char])return line.char;
     return speakerRoleMap[line?.speaker]||'narrator';
   }
@@ -329,9 +451,9 @@
     const utterance=new SpeechSynthesisUtterance(line.text||'');
     const profile=speechModeProfiles[role]||speechModeProfiles.narrator;
     const voice=voiceForRole(role);
-    utterance.lang=voice?.lang||'zh-CN';if(voice)utterance.voice=voice;
+    utterance.lang=languageTag();if(voice)utterance.voice=voice;
     utterance.pitch=profile.pitch;utterance.rate=profile.rate;utterance.volume=profile.volume;
-    utterance.onstart=()=>{if(token===speechRunId)updateSpeechControls('正在配音 · '+label);};
+    utterance.onstart=()=>{if(token===speechRunId)updateSpeechControls((speechVoices.length?'正在配音':'未检测到对应语言的系统语音')+' · '+label);};
     utterance.onend=()=>{
       if(token!==speechRunId)return;
       speechLineFinished=true;updateSpeechControls('配音结束 · '+label);
@@ -349,7 +471,7 @@
     }
   }
   document.querySelectorAll('[data-speech-mode]').forEach(button=>button.addEventListener('click',()=>setSpeechMode(button.dataset.speechMode)));
-  if(speechSynth&&typeof speechSynth.addEventListener==='function')speechSynth.addEventListener('voiceschanged',refreshSpeechVoices);
+  if(speechSynth){if(typeof speechSynth.addEventListener==='function')speechSynth.addEventListener('voiceschanged',refreshSpeechVoices);speechSynth.onvoiceschanged=refreshSpeechVoices;}
   updateSpeechControls('配音待命');
 
   const questions = [
@@ -373,6 +495,37 @@
     { id:'politics-development', topic:'politics', label:'POLITICS', title:'新发展理念的五个关键词中，不包括下列哪一个？', context:'回忆创新、协调、绿色、开放、共享这五个关键词。', options:['创新','协调','竞争','绿色'], correct:2, explanation:'新发展理念包括创新、协调、绿色、开放、共享。“竞争”不是这五个关键词之一。', url:'https://tongtong20260127-stack.github.io/politics/economy/market/' }
   ];
   const questionById = Object.fromEntries(questions.map(q => [q.id,q]));
+  function localizedQuestion(id){
+    const source=questionById[id]; if(!source)return null;
+    const trq=localePack()?.questions?.[id];
+    if(!trq)return source;
+    return {...source,...trq,label:({math:'MATHEMATICS',physics:'PHYSICS',chemistry:'CHEMISTRY',biology:'BIOLOGY',english:'ENGLISH',chinese:'CHINESE',history:'HISTORY',geography:'GEOGRAPHY',politics:'POLITICS'})[source.topic]||source.label};
+  }
+  function localizedScene(index){
+    const source=scenes[index]; if(!source)return source;
+    const loc=localePack()?.scenes?.[index]; if(!loc)return source;
+    const lines=source.lines.map((line,i)=>{const role=line.char || ({'旁白':'narrator','你':'you','小灿':'jiacan','西鸟':'dongming','小柏':'hanbai','小祺':'jiaqi','涵予':'hanyu','潼潼':'tongtong'})[line.speaker];const voiceRole=role==='you'?'tongtong':role;return {...line,voiceRole,char:line.char||(voiceRole&&voiceRole!=='narrator'?voiceRole:undefined),speaker:localSpeaker(line),text:loc.lines[i]||line.text};});
+    let choice=source.choice;
+    if(choice&&loc.choice)choice={...choice,title:loc.choice.title,note:loc.choice.note,options:choice.options.map((option,i)=>({...option,text:loc.choice.options[i]||option.text}))};
+    let chapter=source.chapter;
+    if(currentLanguage==='ja'){
+      const topics={MATHEMATICS:'数学',CHEMISTRY:'化学',PHYSICS:'物理',BIOLOGY:'生物',ENGLISH:'英語',HISTORY:'歴史',GEOGRAPHY:'地理',POLITICS:'公民',CHINESE:'国語'};
+      const match=source.chapter.match(/^CHAPTER (\d+) · ([A-Z]+)$/);
+      chapter=source.chapter.startsWith('PROLOGUE')?'序章 · 00':match?`第${match[1]}章 · ${topics[match[2]]||match[2]}`:source.chapter.startsWith('FINAL')?'最終章 · 冬の展示会':source.chapter;
+    }
+    return {...source,chapter,title:loc.title,subtitle:loc.subtitle,location:loc.location,lines,choice};
+  }
+  function localizedSideStory(source){
+    if(!source)return source;
+    const index=sideStories.findIndex(item=>item.id===source.id);const loc=localePack()?.sideStories?.[index];if(!loc)return source;
+    const lines=source.lines.map((line,i)=>{const role=line.char || ({'旁白':'narrator','你':'you','小灿':'jiacan','西鸟':'dongming','小柏':'hanbai','小祺':'jiaqi','涵予':'hanyu','潼潼':'tongtong'})[line.speaker];const voiceRole=role==='you'?'tongtong':role;return {...line,voiceRole,char:line.char||(voiceRole&&voiceRole!=='narrator'?voiceRole:undefined),speaker:localSpeaker(line),text:loc.lines[i]||line.text};});
+    const choice=source.choice&&loc.choice?{...source.choice,title:loc.choice.title,options:source.choice.options.map((option,i)=>({...option,text:loc.choice.options[i]||option.text}))}:source.choice;
+    return {...source,title:loc.title,subtitle:loc.subtitle,summary:loc.summary,knowledge:loc.knowledge,lines,choice};
+  }
+  function localizedCharacter(character){
+    const loc=localePack()?.characters?.[character.id];
+    return loc?{...character,...loc,name:localCharacterName(character.id)}:{...character,name:localCharacterName(character.id)};
+  }
 
   const scenes = [
     {
@@ -629,7 +782,7 @@
     let h=2166136261; for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619);} return 'local-'+(h>>>0).toString(16);
   }
   let profile=null, authMode='login', toastTimer=null, practiceTopic='all', activePractice=null;
-  function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400);}
+  function toast(msg){const el=$('toast');el.textContent=t(msg);el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400);}
   function normalizeProgress(p){
     const base=emptyProgress(); if(!p)return base;
     const normalized={...base,...p,bonds:{...base.bonds,...(p.bonds||{})},flags:{...(p.flags||{})},sideCompleted:Array.isArray(p.sideCompleted)?p.sideCompleted:[],sideChoices:Array.isArray(p.sideChoices)?p.sideChoices:[],storyAnswerMap:{...(p.storyAnswerMap||{})},attempts:Array.isArray(p.attempts)?p.attempts:[],mistakes:Array.isArray(p.mistakes)?p.mistakes:[],choices:Array.isArray(p.choices)?p.choices:[]};
@@ -647,11 +800,11 @@
   function showGame(){ $('start-screen').classList.add('hidden'); $('auth-screen').classList.add('hidden'); $('game-screen').classList.remove('hidden'); $('player-pass').value=''; renderAll(); navigate('home'); }
   function setAuthMode(mode){
     authMode=mode; const register=mode==='register';
-    $('auth-eyebrow').textContent=register?'CREATE YOUR PLAYER FILE':'YOUR STORY STARTS HERE';
-    $('auth-title').textContent=register?'创建新档案':'欢迎回来';
-    $('auth-subtitle').textContent=register?'设置一个游戏昵称和专用口令。':'登录本地游戏档案，继续你的冬日篇章。';
-    $('auth-submit').innerHTML=register?'创建并进入 <span>→</span>':'进入档案 <span>→</span>';
-    $('auth-switch').innerHTML=register?'已经有档案？ <button type="button" id="switch-auth">返回登录</button>':'还没有档案？ <button type="button" id="switch-auth">创建新档案</button>';
+    $('auth-eyebrow').textContent=t(register?'CREATE YOUR PLAYER FILE':'YOUR STORY STARTS HERE');
+    $('auth-title').textContent=register?t('创建新档案'):t('欢迎回来');
+    $('auth-subtitle').textContent=register?t('设置一个游戏昵称和专用口令。'):t('登录本地游戏档案，继续你的冬日篇章。');
+    $('auth-submit').innerHTML=(register?t('创建并进入'):t('进入档案'))+' <span>→</span>';
+    $('auth-switch').innerHTML=register?t('已经有档案？')+' <button type="button" id="switch-auth">'+t('返回登录')+'</button>':t('还没有档案？')+' <button type="button" id="switch-auth">'+t('创建新档案')+'</button>';
     $('player-pass').autocomplete=register?'new-password':'current-password';
   }
   $('auth-switch').addEventListener('click',e=>{if(e.target.closest('#switch-auth'))setAuthMode(authMode==='register'?'login':'register');});
@@ -663,7 +816,7 @@
     if(password.length<6){toast('游戏口令至少需要 6 个字符。');return;}
     const accounts=getAccounts(); const key=username.toLocaleLowerCase();
     const existing=accounts.find(a=>a.username.toLocaleLowerCase()===key);
-    const submit=$('auth-submit'); submit.disabled=true; submit.textContent='正在打开档案…';
+    const submit=$('auth-submit'); submit.disabled=true; submit.textContent=t('正在打开档案…');
     try{
       const passHash=await digest(password+'|winter-echoes-local');
       if(authMode==='register'){
@@ -672,9 +825,9 @@
         accounts.push(profile); saveAccounts(accounts); sessionStorage.setItem(SESSION_KEY,profile.id); showGame(); toast('档案创建成功，故事开始了。');
       }else{
         if(!existing || existing.passHash!==passHash){toast('昵称或游戏口令不正确。');return;}
-        profile=existing; profile.progress=normalizeProgress(profile.progress); sessionStorage.setItem(SESSION_KEY,profile.id); saveProfile(); showGame(); toast('欢迎回来，'+profile.username+'。');
+        profile=existing; profile.progress=normalizeProgress(profile.progress); sessionStorage.setItem(SESSION_KEY,profile.id); saveProfile(); showGame(); toast(t('欢迎回来，')+profile.username+(currentLanguage==='en'?'!':'。'));
       }
-    } finally {submit.disabled=false;submit.innerHTML=authMode==='register'?'创建并进入 <span>→</span>':'进入档案 <span>→</span>';}
+    } finally {submit.disabled=false;submit.innerHTML=(authMode==='register'?t('创建并进入'):t('进入档案'))+' <span>→</span>';}
   });
   function trySession(){const id=sessionStorage.getItem(SESSION_KEY);if(!id)return;const found=getAccounts().find(a=>a.id===id);if(found){profile=found;profile.progress=normalizeProgress(profile.progress);showGame();}}
 
@@ -703,7 +856,7 @@
     if(musicEnabled){startBackgroundMusic();}else{stopBackgroundMusic();}
   });
   $('continue-story').addEventListener('click',()=>navigate('story'));
-  $('user-menu').addEventListener('click',()=>toast('当前玩家档案：'+(profile?.username||'玩家')));
+  $('user-menu').addEventListener('click',()=>toast(t('当前玩家档案：')+(profile?.username||t('玩家'))));
   $('logout-button').addEventListener('click',()=>{stopSpeech();saveProfile();sessionStorage.removeItem(SESSION_KEY);profile=null;setAuthMode('login');showAuth();});
   $('sound-button').addEventListener('click',()=>{document.body.classList.toggle('soft-effects');const enabled=!document.body.classList.contains('soft-effects');$('sound-button').setAttribute('aria-pressed',String(enabled));toast(enabled?'动态雪景已开启。':'动态雪景已关闭。');});
   $('music-button').addEventListener('click',()=>{
@@ -736,18 +889,17 @@
     const percent=p.completed?100:Math.round((p.sceneIndex+(p.lineIndex/(scenes[Math.min(p.sceneIndex,scenes.length-1)]?.lines.length||1)))/scenes.length*100);
     $('story-percent').textContent=percent+'%';$('story-progress-bar').style.width=percent+'%';
     const subjects=$('home-subjects');
-    if(subjects&&!subjects.dataset.initialized){
-      subjects.innerHTML=[['📐','数学','椭圆 · 概率 · 几何'],['⚛','物理','运动 · 力学 · 电磁'],['⚗','化学','反应原理 · 结构'],['🧬','生物','细胞 · 稳态 · 遗传'],['A','英语','词汇 · 语法 · 阅读']].map(x=>`<div class="subject-mini"><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join('');
-      subjects.dataset.initialized='true';
+    if(subjects){
+      subjects.innerHTML=[['📐','数学','椭圆 · 概率 · 几何'],['⚛','物理','运动 · 力学 · 电磁'],['⚗','化学','反应原理 · 结构'],['🧬','生物','细胞 · 稳态 · 遗传'],['A','英语','词汇 · 语法 · 阅读']].map(x=>`<div class="subject-mini"><span>${x[0]}</span><b>${escapeHtml(t(x[1]))}</b><small>${escapeHtml(t(x[2]))}</small></div>`).join('');
     }
-    $('continue-story').innerHTML=p.completed?'重温故事 <span>↻</span>':'继续故事 <span>→</span>';
+    $('continue-story').innerHTML=t(p.completed?'重温故事':'继续故事')+' <span>'+(p.completed?'↻':'→')+'</span>';
     if(!skipSideStories)renderSideStories();
   }
   function renderStory(){
     if(!profile)return;const p=currentProgress();const ending=$('ending-panel');const stage=$('novel-stage');const choicePanel=$('choice-panel');const quizPanel=$('quiz-panel');const footer=document.querySelector('.story-footer');
     if(p.completed){if(activeSpeechOwner==='main')stopSpeech();stage.classList.add('hidden');choicePanel.classList.add('hidden');quizPanel.classList.add('hidden');footer.classList.add('hidden');ending.classList.remove('hidden');renderEnding();renderSideStories();return;}
     ending.classList.add('hidden');stage.classList.remove('hidden');footer.classList.remove('hidden');
-    const scene=scenes[Math.min(p.sceneIndex,scenes.length-1)];
+    const scene=localizedScene(Math.min(p.sceneIndex,scenes.length-1));
     $('story-eyebrow').textContent=scene.chapter;$('story-title').textContent=scene.title;$('story-subtitle').textContent=scene.subtitle;$('top-chapter').textContent=scene.chapter;
     $('story-chapter-count').textContent=String(p.sceneIndex+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0');$('chapter-progress').style.width=((p.sceneIndex+1)/scenes.length*100)+'%';$('scene-location').textContent=scene.location;
     const phase=p.phase||'dialogue';
@@ -757,7 +909,7 @@
     const visibleLine=scene.lines[Math.min(p.lineIndex,scene.lines.length-1)];
     const lastSpeakingLine=scene.lines.slice(0,Math.min(p.lineIndex+1,scene.lines.length)).reverse().find(item=>item.char && charById[item.char]);
     const visibleCharacterId=(visibleLine?.char && charById[visibleLine.char])?visibleLine.char:(lastSpeakingLine?.char || scene.character || 'jiacan');
-    const visibleCharacter=charById[visibleCharacterId] || characters[0];
+    const visibleCharacter=localizedCharacter(charById[visibleCharacterId] || characters[0]);
     const art=$('scene-character');
     stage.dataset.scene=scene.bg||'winter';
     loadSceneBackground(scene.bg||'winter');
@@ -783,11 +935,11 @@
     if(p.lineIndex===0)renderSideStories();
   }
   function renderStoryQuiz(scene,phase){
-    const q=questionById[scene.quizId];$('quiz-topic').textContent=q.label;$('quiz-progress-fill').style.width=(Math.min(100,(Object.keys(currentProgress().storyAnswerMap).length+1)/Math.max(1,scenes.filter(x=>x.quizId).length)*100))+'%';$('quiz-question').textContent=q.title;$('quiz-context').textContent=q.context;
+    const q=localizedQuestion(scene.quizId);$('quiz-topic').textContent=t(q.label);$('quiz-progress-fill').style.width=(Math.min(100,(Object.keys(currentProgress().storyAnswerMap).length+1)/Math.max(1,scenes.filter(x=>x.quizId).length)*100))+'%';$('quiz-question').textContent=q.title;$('quiz-context').textContent=q.context;
     const p=currentProgress(); const last=p.lastStoryResult;
     $('quiz-options').innerHTML=q.options.map((op,i)=>`<button class="quiz-option" data-answer="${i}" ${phase==='feedback'?'disabled':''}><span>${String.fromCharCode(65+i)}</span>${escapeHtml(op)}</button>`).join('');
     document.querySelectorAll('#quiz-options [data-answer]').forEach(btn=>btn.addEventListener('click',()=>answerStory(q,Number(btn.dataset.answer))));
-    if(phase==='feedback'&&last){$('quiz-feedback').classList.remove('hidden');const good=last.correct;$('feedback-title').textContent=good?'回答正确 · 线索已归档':'还差一点 · 一起复盘';$('feedback-title').classList.toggle('wrong-title',!good);$('feedback-text').textContent=q.explanation;$('feedback-link').href=q.url;$('quiz-continue').innerHTML=(currentProgress().sceneIndex===scenes.length-1?'查看结局':'继续剧情')+' <span>→</span>';$('quiz-options').querySelectorAll('[data-answer]').forEach(btn=>{const n=Number(btn.dataset.answer);if(n===q.correct)btn.classList.add('correct');else if(n===last.selected&&!good)btn.classList.add('wrong');});}
+    if(phase==='feedback'&&last){$('quiz-feedback').classList.remove('hidden');const good=last.correct;$('feedback-title').textContent=t(good?'回答正确 · 线索已归档':'还差一点 · 一起复盘');$('feedback-title').classList.toggle('wrong-title',!good);$('feedback-text').textContent=q.explanation;$('feedback-link').href=q.url;$('quiz-continue').innerHTML=t(currentProgress().sceneIndex===scenes.length-1?'查看结局':'继续剧情')+' <span>→</span>';$('quiz-options').querySelectorAll('[data-answer]').forEach(btn=>{const n=Number(btn.dataset.answer);if(n===q.correct)btn.classList.add('correct');else if(n===last.selected&&!good)btn.classList.add('wrong');});}
     else{$('quiz-feedback').classList.add('hidden');}
   }
   function answerStory(q,selected){
@@ -812,11 +964,19 @@
   function advanceScene(p){stopSpeech();if(p.sceneIndex<scenes.length-1){p.sceneIndex++;p.lineIndex=0;p.phase='dialogue';}else{p.completed=true;p.phase='ending';const correct=Object.values(p.storyAnswerMap).filter(Boolean).length;const bondTotal=Object.values(p.bonds).reduce((a,b)=>a+b,0);const sideCount=p.sideCompleted.length;const flags=p.flags||{};if(sideCount>=5&&bondTotal>=18&&correct>=6){p.ending='constellation';}else if(correct>=7&&bondTotal>=16&&(flags.evidence||0)+(flags.revision||0)>=3){p.ending='winter-concerto';}else if(bondTotal>=14||sideCount>=3){p.ending='teamwork';}else{p.ending='open-archive';}}}
   function renderEnding(){
     const p=currentProgress();const correct=Object.values(p.storyAnswerMap||{}).filter(Boolean).length;const quizTotal=scenes.filter(x=>x.quizId).length;const bondTotal=Object.values(p.bonds).reduce((a,b)=>a+b,0);const sideCount=(p.sideCompleted||[]).length;
+    const pack=localePack();
     let title='未完档案',copy='展演如期开放，但档案里仍有一些问题没有得到充分验证。你们没有把它们藏起来，而是在最后一页留下了待研究清单。或许真正的结局，是愿意承认自己还不知道什么。';
     if(p.ending==='constellation'){title='雪后星图';copy='你们完成了五条个人支线，也在主线中一次次选择保留证据、倾听彼此。展演结束后，潼潼和五位同伴在天台把各自的记录拼成一张星图。它没有唯一的中心，每一条线都通向另一条线。你们决定把这张图留给下一届，也把尚未解答的问题一起交给未来。';}
     else if(p.ending==='winter-concerto'){title='冬日协奏';copy='最后一盏灯亮起时，五个学科的线索终于在同一张展板上连成完整的图。你们认真保留了实验数据、时间线和每一次修订。掌声落下，大家知道这次合作最珍贵的部分，不是没有犯错，而是每个结论都能说明来处。';}
     else if(p.ending==='teamwork'){title='并肩完成';copy='展演有几处内容仍可完善，但你们没有让任何一个人独自承担。有人重新检查公式，有人补上实验依据，有人把讲解稿读了好几遍。潼潼和五位同伴一起把档案交了上去。它不算完美，却诚实地记录了每一步思考。';}
-    $('ending-title').textContent=title;$('ending-copy').textContent=copy;$('ending-stats').innerHTML=`<span>KNOWLEDGE　${correct} / ${quizTotal}</span><span>TEAMWORK　${bondTotal}</span><span>SIDE STORIES　${sideCount} / ${sideStories.length}</span>`;
+    const translated={
+      '未完档案':['Unfinished Archive','未完成のアーカイブ','The exhibition opened on time, but some questions in the archive have not been fully verified. Rather than hiding them, you left a list for future research on the final page. Perhaps the real ending is being willing to admit what you do not yet know.','展示会は予定通り開かれたが、十分に検証されていない問いがまだ残っている。あなたたちはそれを隠さず、最後のページに今後の研究課題を残した。本当の結末は、まだ知らないことを認めることなのかもしれない。'],
+      '雪后星图':['Star Map After Snow','雪上がりの星図','You completed all five personal routes and repeatedly chose to preserve evidence and listen to one another. After the exhibition, Tongtong and the five companions joined their records into a star map on the rooftop. It has no single center; every line leads to another. You decide to leave it for the next class, along with the unanswered questions.','五人の個別ルートを完了し、証拠を残し、互いの声を聞く選択を重ねた。展示会の後、Tongtongと五人の仲間は屋上でそれぞれの記録を星図につないだ。中心は一つではなく、すべての線が別の線へ続いている。この図と未解決の問いを次の世代に残すことにした。'],
+      '冬日协奏':['Winter Concerto','冬の協奏曲','As the final light comes on, clues from five fields connect on one display board. You carefully preserved the experiment data, timeline and every revision. The most valuable part of the collaboration was not that no one made mistakes, but that every conclusion could explain where it came from.','最後の灯りがともると、五つの分野の手がかりが一枚の展示パネルでつながった。実験データ、年表、すべての修正を丁寧に残した。協力の最も価値ある点は、誰も間違えなかったことではなく、すべての結論の根拠を説明できることだった。'],
+      '并肩完成':['Completed Together','力を合わせて完成','Some parts of the exhibition could still be improved, but you did not leave anyone to carry the burden alone. Someone checked the formulas, someone added experimental evidence, and someone reviewed the script again and again. Tongtong and the five companions submitted the archive together. It was not perfect, but it honestly recorded every step of the thinking process.','展示には改善できる部分も残っていたが、誰か一人に責任を押しつけなかった。公式を確認する人、実験の根拠を補う人、原稿を何度も読み直す人がいた。Tongtongと五人の仲間は一緒にアーカイブを提出した。完璧ではないが、考えた過程を正直に記録している。']
+    };
+    if(pack&&translated[title]){const item=translated[title];title=item[currentLanguage==='en'?0:1];copy=item[currentLanguage==='en'?2:3];}
+    $('ending-title').textContent=title;$('ending-copy').textContent=copy;$('ending-stats').innerHTML=`<span>${t('知识')}　${correct} / ${quizTotal}</span><span>${t('团队')}　${bondTotal}</span><span>${t('支线故事')}　${sideCount} / ${sideStories.length}</span>`;
   }
   $('ending-home').addEventListener('click',()=>navigate('home'));
   $('ending-replay').addEventListener('click',()=>{stopSpeech();const p=currentProgress();p.sceneIndex=0;p.lineIndex=0;p.phase='dialogue';p.completed=false;p.ending='';p.storyAnswerMap={};p.lastStoryResult=null;p.bonds={jiacan:0,dongming:0,hanbai:0,jiaqi:0,hanyu:0,tongtong:0};p.choices=[];p.flags={};p.sideCompleted=[];p.sideChoices=[];profile.progress=p;saveProfile();navigate('story');});
@@ -824,21 +984,22 @@
 
   function renderSideStories(){
     if(!profile)return;const p=currentProgress();const grid=$('side-story-grid');if(!grid)return;
-    grid.innerHTML=sideStories.map(item=>{
+    grid.innerHTML=sideStories.map(sourceItem=>{
+      const item=localizedSideStory(sourceItem);
       const unlocked=item.requiresAll?(sideStories.filter(x=>!x.requiresAll).every(x=>p.sideCompleted.includes(x.id))):(p.sceneIndex>=item.unlockAt||p.completed);
       const done=p.sideCompleted.includes(item.id);const cls=done?'completed':unlocked?'unlocked':'locked';
-      const char=charById[item.char];
-      return `<article class="side-story-card ${cls}"><div class="side-card-art"><img src="${char.image}" alt="${char.name}" loading="lazy"/></div><div class="side-card-copy"><div class="side-card-meta"><span>${escapeHtml(item.subtitle)}</span><b>${done?'已完成':unlocked?'已解锁':'尚未解锁'}</b></div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.summary)}</p><div class="side-card-knowledge"><span>KNOWLEDGE NOTE</span>${escapeHtml(item.knowledge)}</div><button class="button ${done?'button-outline':'button-primary'} side-open" data-side-story="${item.id}" ${unlocked?'':'disabled'}>${done?'再次阅读':unlocked?'开始支线':'推进主线解锁'} <span>→</span></button></div></article>`;
+      const char=localizedCharacter(charById[item.char]);
+      return `<article class="side-story-card ${cls}"><div class="side-card-art"><img src="${char.image}" alt="${char.name}" loading="lazy"/></div><div class="side-card-copy"><div class="side-card-meta"><span>${escapeHtml(item.subtitle)}</span><b>${escapeHtml(t(done?'已完成':unlocked?'已解锁':'尚未解锁'))}</b></div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.summary)}</p><div class="side-card-knowledge"><span>${t('KNOWLEDGE NOTE')}</span>${escapeHtml(item.knowledge)}</div><button class="button ${done?'button-outline':'button-primary'} side-open" data-side-story="${item.id}" ${unlocked?'':'disabled'}>${escapeHtml(t(done?'再次阅读':unlocked?'开始支线':'推进主线解锁'))} <span>→</span></button></div></article>`;
     }).join('');
     grid.querySelectorAll('[data-side-story]').forEach(btn=>btn.addEventListener('click',()=>openSideStory(btn.dataset.sideStory)));
-    $('side-story-count').textContent=p.sideCompleted.length+' / '+sideStories.length+' 已完成';
+    $('side-story-count').textContent=p.sideCompleted.length+' / '+sideStories.length+' '+t('已完成');
   }
   function openSideStory(id){
-    const item=sideStories.find(x=>x.id===id);if(!item)return;const p=currentProgress();const unlocked=item.requiresAll?sideStories.filter(x=>!x.requiresAll).every(x=>p.sideCompleted.includes(x.id)):(p.sceneIndex>=item.unlockAt||p.completed);if(!unlocked){toast('继续推进主线，解锁这段支线。');return;}
+    const sourceItem=sideStories.find(x=>x.id===id);if(!sourceItem)return;const item=localizedSideStory(sourceItem);const p=currentProgress();const unlocked=item.requiresAll?sideStories.filter(x=>!x.requiresAll).every(x=>p.sideCompleted.includes(x.id)):(p.sceneIndex>=item.unlockAt||p.completed);if(!unlocked){toast('继续推进主线，解锁这段支线。');return;}
     stopSpeech();activeSideStory=item;sideStoryLine=0;$('side-story-modal').classList.remove('hidden');$('side-story-modal').dataset.phase='dialogue';renderSideStoryLine();
   }
   function renderSideStoryLine(){
-    if(!activeSideStory)return;const item=activeSideStory;const line=item.lines[sideStoryLine];const char=charById[item.char];$('side-story-eyebrow').textContent=item.subtitle;$('side-story-title').textContent=item.title;$('side-story-summary').textContent=item.summary;$('side-story-image').src=char.image;$('side-story-image').alt=char.name+'人物立绘';$('side-story-speaker').textContent=line.speaker;$('side-story-text').textContent=line.text;$('side-story-knowledge').textContent=item.knowledge;
+    if(!activeSideStory)return;$('side-story-modal').dataset.phase='dialogue';const item=activeSideStory;const line=item.lines[sideStoryLine];const char=localizedCharacter(charById[item.char]);$('side-story-eyebrow').textContent=item.subtitle;$('side-story-title').textContent=item.title;$('side-story-summary').textContent=item.summary;$('side-story-image').src=char.image;$('side-story-image').alt=char.name+' · '+t('角色立绘');$('side-story-speaker').textContent=line.speaker;$('side-story-text').textContent=line.text;$('side-story-knowledge').textContent=item.knowledge;
     $('side-story-dialogue').classList.remove('hidden');$('side-story-choice').classList.add('hidden');updateDialogueActionButtons();
     speakDialogueLine(line,`side:${item.id}:${sideStoryLine}`,'side',advanceSideStoryLine);
   }
@@ -846,7 +1007,10 @@
     if(!activeSideStory||$('side-story-modal').classList.contains('hidden'))return;
     stopSpeech();
     if(sideStoryLine<activeSideStory.lines.length-1){sideStoryLine++;renderSideStoryLine();return;}
-    const item=activeSideStory;$('side-story-dialogue').classList.add('hidden');$('side-story-choice').classList.remove('hidden');$('side-story-choice-title').textContent=item.choice.title;$('side-story-choice-list').innerHTML=item.choice.options.map((o,i)=>`<button class="choice-button" data-side-choice="${i}">${escapeHtml(o.text)}</button>`).join('');$('side-story-choice-list').querySelectorAll('[data-side-choice]').forEach(btn=>btn.addEventListener('click',()=>finishSideStory(Number(btn.dataset.sideChoice))));
+    $('side-story-modal').dataset.phase='choice';renderSideStoryChoice();
+  }
+  function renderSideStoryChoice(){
+    if(!activeSideStory)return;const item=activeSideStory;$('side-story-dialogue').classList.add('hidden');$('side-story-choice').classList.remove('hidden');$('side-story-choice-title').textContent=item.choice.title;$('side-story-choice-list').innerHTML=item.choice.options.map((o,i)=>`<button class="choice-button" data-side-choice="${i}">${escapeHtml(o.text)}</button>`).join('');$('side-story-choice-list').querySelectorAll('[data-side-choice]').forEach(btn=>btn.addEventListener('click',()=>finishSideStory(Number(btn.dataset.sideChoice))));
   }
   function finishSideStory(index){
     if(!activeSideStory)return;stopSpeech();const item=activeSideStory;const option=item.choice.options[index];const p=currentProgress();const firstCompletion=!p.sideCompleted.includes(item.id);if(firstCompletion&&option?.impact&&p.bonds[option.impact]!==undefined)p.bonds[option.impact]+=3;if(firstCompletion&&option?.flag)p.flags[option.flag]=(p.flags[option.flag]||0)+1;if(firstCompletion)p.sideCompleted.push(item.id);p.sideChoices.push({id:item.id,choice:index,impact:option?.impact||null,flag:option?.flag||null,time:new Date().toISOString()});profile.progress=p;saveProfile();$('side-story-modal').classList.add('hidden');activeSideStory=null;renderSideStories();renderHome();renderRecords();if(document.getElementById('view-story')?.classList.contains('active-view'))renderStory();toast('支线完成：获得团队默契与特别档案。');
@@ -875,28 +1039,34 @@
     {id:'politics',topic:'politics',subject:'POLITICS',name:'经济、政治与哲学',desc:'包含市场经济、人民当家作主、文化自信，以及唯物论与辩证法提要。',icon:'⚖',url:'https://tongtong20260127-stack.github.io/politics/'}
   ];
   const subjectColor={math:'math',physics:'physics',chemistry:'chemistry',biology:'biology',english:'english'};
-  function renderAtlas(filter='all'){
-    $('atlas-grid').innerHTML=atlasItems.filter(item=>filter==='all'||item.topic===filter).map(item=>`<article class="atlas-card"><div class="atlas-card-top"><span class="atlas-card-icon">${item.icon}</span><span class="atlas-card-subject">${item.subject}</span></div><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.desc)}</p><div class="atlas-card-bottom"><a href="${item.url}" target="_blank" rel="noopener">查看原笔记 ↗</a>${item.qid?`<button data-practice="${item.qid}">快速练习 →</button>`:'<span class="reference-chip">主题导览</span>'}</div></article>`).join('');
+  let currentAtlasFilter='all';
+  function renderAtlas(filter=currentAtlasFilter){
+    currentAtlasFilter=filter;document.querySelectorAll('#atlas-filters [data-filter]').forEach(el=>el.classList.toggle('active',el.dataset.filter===filter));
+    $('atlas-grid').innerHTML=atlasItems.filter(item=>filter==='all'||item.topic===filter).map(source=>{const loc=localePack()?.atlas?.[source.id]||source;return `<article class="atlas-card"><div class="atlas-card-top"><span class="atlas-card-icon">${source.icon}</span><span class="atlas-card-subject">${t(source.subject)}</span></div><h3>${escapeHtml(loc.name)}</h3><p>${escapeHtml(loc.desc)}</p><div class="atlas-card-bottom"><a href="${source.url}" target="_blank" rel="noopener">${t('查看原笔记 ↗')}</a>${source.qid?`<button data-practice="${source.qid}">${t('快速练习 →')}</button>`:`<span class="reference-chip">${t('主题导览')}</span>`}</div></article>`;}).join('');
     $('atlas-total-count').textContent=atlasItems.length;
     document.querySelectorAll('[data-practice]').forEach(btn=>btn.addEventListener('click',()=>startPractice(btn.dataset.practice)));
   }
-  $('atlas-filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;document.querySelectorAll('.filter-chip').forEach(c=>c.classList.toggle('active',c===b));renderAtlas(b.dataset.filter);});
+  $('atlas-filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;document.querySelectorAll('.filter-chip').forEach(c=>c.classList.toggle('active',c.dataset.filter===b.dataset.filter));renderAtlas(b.dataset.filter);});
   function renderCharacters(){
-    $('character-grid').innerHTML=characters.map(c=>`<article class="character-card"><div class="character-art"><img src="${c.image}" alt="${c.name}的原创角色立绘" loading="lazy"/></div><div class="character-info"><span class="role">${c.role}</span><h3>${c.name}</h3><p>${c.short}</p><div class="character-stat"><span>擅长领域</span><b>${c.stat}</b></div></div></article>`).join('');
+    $('character-grid').innerHTML=characters.map(source=>{const c=localizedCharacter(source);return `<article class="character-card"><div class="character-art"><img src="${c.image}" alt="${escapeHtml(c.name)}" loading="lazy"/></div><div class="character-info"><span class="role">${escapeHtml(c.role)}</span><h3>${escapeHtml(c.name)}</h3><p>${escapeHtml(c.short)}</p><div class="character-stat"><span>${t('擅长领域')}</span><b>${escapeHtml(c.stat)}</b></div></div></article>`;}).join('');
   }
   function renderRecords(){
-    if(!profile)return;const p=currentProgress(),s=stats();$('record-answered').textContent=s.answered;$('record-correct').textContent=s.correct;$('record-points').textContent=s.points;$('record-bonds').textContent=s.bonds;$('mistake-count').textContent=p.mistakes.length+' ITEMS';
-    if(!p.mistakes.length){$('mistake-list').innerHTML='<p class="empty-state">目前没有错题。完成故事挑战或快速练习后，这里会保存需要复习的内容。</p>';}
-    else{$('mistake-list').innerHTML=p.mistakes.slice(0,12).map((m,i)=>{const q=questionById[m.qid];if(!q)return '';return `<div class="mistake-item"><strong>${escapeHtml(q.label)} · ${escapeHtml(q.title)}</strong><p>正确答案：${escapeHtml(q.options[q.correct])}</p><button data-review="${q.id}">重新练习 ↗</button></div>`;}).join('');document.querySelectorAll('[data-review]').forEach(b=>b.addEventListener('click',()=>startPractice(b.dataset.review)));}
-    $('bond-list').innerHTML=characters.map(c=>`<div class="bond-row"><span class="bond-name">${c.name}</span><div class="bond-track"><i style="width:${Math.min(100,(p.bonds[c.id]||0)*25)}%"></i></div><span class="bond-value">${p.bonds[c.id]||0}</span></div>`).join('');
+    if(!profile)return;const p=currentProgress(),s=stats();$('record-answered').textContent=s.answered;$('record-correct').textContent=s.correct;$('record-points').textContent=s.points;$('record-bonds').textContent=s.bonds;$('mistake-count').textContent=p.mistakes.length+' '+t('ITEMS');
+    if(!p.mistakes.length){$('mistake-list').innerHTML=`<p class="empty-state">${escapeHtml(t('目前没有错题。完成故事挑战或快速练习后，这里会保存需要复习的内容。'))}</p>`;}
+    else{$('mistake-list').innerHTML=p.mistakes.slice(0,12).map((m,i)=>{const q=localizedQuestion(m.qid);if(!q)return '';return `<div class="mistake-item"><strong>${escapeHtml(q.label)} · ${escapeHtml(q.title)}</strong><p>${escapeHtml(t('正确答案：'))}${escapeHtml(q.options[q.correct])}</p><button data-review="${q.id}">${escapeHtml(t('重新练习 ↗'))}</button></div>`;}).join('');document.querySelectorAll('[data-review]').forEach(b=>b.addEventListener('click',()=>startPractice(b.dataset.review)));}
+    $('bond-list').innerHTML=characters.map(source=>{const c=localizedCharacter(source);return `<div class="bond-row"><span class="bond-name">${escapeHtml(c.name)}</span><div class="bond-track"><i style="width:${Math.min(100,(p.bonds[c.id]||0)*25)}%"></i></div><span class="bond-value">${p.bonds[c.id]||0}</span></div>`;}).join('');
   }
-  function startPractice(qid){
-    const q=questionById[qid];if(!q)return;activePractice={qid:q.id,topic:q.topic};$('practice-topic').textContent=q.label;$('practice-title').textContent=q.title;$('practice-context').textContent=q.context;$('practice-feedback').classList.add('hidden');$('practice-options').classList.remove('hidden');$('practice-options').innerHTML=q.options.map((op,i)=>`<button class="quiz-option" data-practice-answer="${i}"><span>${String.fromCharCode(65+i)}</span>${escapeHtml(op)}</button>`).join('');
-    document.querySelectorAll('[data-practice-answer]').forEach(btn=>btn.addEventListener('click',()=>answerPractice(q,Number(btn.dataset.practiceAnswer))));$('practice-feedback-link').href=q.url;$('practice-modal').classList.remove('hidden');
+  function startPractice(qid,preserve=false){
+    const q=localizedQuestion(qid);if(!q)return;const prior=activePractice;activePractice=preserve&&prior?.qid===q.id?{...prior}:{qid:q.id,topic:q.topic};
+    $('practice-topic').textContent=t(q.label);$('practice-title').textContent=t('快速练习');$('practice-context').textContent=q.context;$('practice-options').classList.remove('hidden');$('practice-options').innerHTML=q.options.map((op,i)=>`<button class="quiz-option" data-practice-answer="${i}"><span>${String.fromCharCode(65+i)}</span>${escapeHtml(op)}</button>`).join('');
+    $('practice-feedback').classList.toggle('hidden',activePractice.selected===undefined);
+    document.querySelectorAll('[data-practice-answer]').forEach(btn=>btn.addEventListener('click',()=>answerPractice(q,Number(btn.dataset.practiceAnswer))));
+    if(activePractice.selected!==undefined){const selected=activePractice.selected,correct=activePractice.correct; $('practice-options').querySelectorAll('button').forEach(btn=>{btn.disabled=true;const i=Number(btn.dataset.practiceAnswer);if(i===q.correct)btn.classList.add('correct');else if(i===selected&&!correct)btn.classList.add('wrong');});$('practice-feedback-title').textContent=t(correct?'回答正确':'再复习一次');$('practice-feedback-title').classList.toggle('wrong-title',!correct);$('practice-feedback-text').textContent=q.explanation;}
+    $('practice-feedback-link').href=q.url;$('practice-modal').classList.remove('hidden');
   }
   function answerPractice(q,selected){
-    const p=currentProgress();const correct=selected===q.correct;p.attempts.push({qid:q.id,correct,selected,mode:'practice',time:new Date().toISOString()});if(!correct)p.mistakes.unshift({qid:q.id,selected,mode:'practice',time:new Date().toISOString()});profile.progress=p;saveProfile();
-    $('practice-options').querySelectorAll('button').forEach(btn=>{btn.disabled=true;const i=Number(btn.dataset.practiceAnswer);if(i===q.correct)btn.classList.add('correct');else if(i===selected&&!correct)btn.classList.add('wrong');});$('practice-feedback').classList.remove('hidden');$('practice-feedback-title').textContent=correct?'回答正确':'再复习一次';$('practice-feedback-title').classList.toggle('wrong-title',!correct);$('practice-feedback-text').textContent=q.explanation;renderHome();renderRecords();
+    const p=currentProgress();const correct=selected===q.correct;activePractice={qid:q.id,topic:q.topic,selected,correct};p.attempts.push({qid:q.id,correct,selected,mode:'practice',time:new Date().toISOString()});if(!correct)p.mistakes.unshift({qid:q.id,selected,mode:'practice',time:new Date().toISOString()});profile.progress=p;saveProfile();
+    $('practice-options').querySelectorAll('button').forEach(btn=>{btn.disabled=true;const i=Number(btn.dataset.practiceAnswer);if(i===q.correct)btn.classList.add('correct');else if(i===selected&&!correct)btn.classList.add('wrong');});$('practice-feedback').classList.remove('hidden');$('practice-feedback-title').textContent=t(correct?'回答正确':'再复习一次');$('practice-feedback-title').classList.toggle('wrong-title',!correct);$('practice-feedback-text').textContent=q.explanation;renderHome();renderRecords();
   }
   function randomPractice(){const pool=activePractice?.topic?questions.filter(q=>q.topic===activePractice.topic):questions;const q=pool[Math.floor(Math.random()*pool.length)];startPractice(q.id);}
   $('practice-close').addEventListener('click',()=>$('practice-modal').classList.add('hidden'));
@@ -908,9 +1078,34 @@
     const p=currentProgress();const data={player:profile.username,exportedAt:new Date().toISOString(),progress:p,summary:stats()};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='winter-echoes-study-record.json';a.click();URL.revokeObjectURL(url);toast('学习记录已导出。');
   });
   $('reset-progress').addEventListener('click',()=>{
-    if(!confirm('确定重置当前玩家的故事进度、答题记录和团队默契吗？此操作无法撤销。'))return;profile.progress=emptyProgress();saveProfile();renderAll();renderRecords();renderStory();toast('本地进度已重置。');
+    if(!confirm(t('确定重置当前玩家的故事进度、答题记录和团队默契吗？此操作无法撤销。')))return;profile.progress=emptyProgress();saveProfile();renderAll();renderRecords();renderStory();toast('本地进度已重置。');
   });
+  function setLanguage(language){
+    if(!['zh','en','ja'].includes(language))return;
+    const sideOpen=!$('side-story-modal').classList.contains('hidden');
+    const sideId=activeSideStory?.id||null;
+    const sidePhase=$('side-story-modal').dataset.phase||'dialogue';
+    const practiceOpen=!$('practice-modal').classList.contains('hidden');
+    const practiceQid=activePractice?.qid||null;
+    if(language===currentLanguage){$('language-select').value=language;$('language-select-start').value=language;return;}
+    stopSpeech();
+    currentLanguage=language;localStorage.setItem(LANGUAGE_KEY,language);
+    refreshSpeechVoices();applyStaticLocale();updateMusicButton();updateSpeechControls('配音待命');
+    if(!$('auth-screen').classList.contains('hidden'))setAuthMode(authMode);
+    if(profile){
+      renderAll();renderHome();renderAtlas(currentAtlasFilter);renderCharacters();renderRecords();
+      const activeView=document.querySelector('.view.active-view')?.id;
+      if(activeView==='view-story')renderStory();
+      if(sideOpen&&sideId){
+        const source=sideStories.find(item=>item.id===sideId);
+        if(source){activeSideStory=localizedSideStory(source);$('side-story-modal').classList.remove('hidden');if(sidePhase==='choice'){stopSpeech();renderSideStoryChoice();}else{ $('side-story-modal').dataset.phase='dialogue';renderSideStoryLine(); }}
+      }
+    }
+    if(practiceOpen&&practiceQid)startPractice(practiceQid,true);
+  }
+  $('language-select').addEventListener('change',e=>setLanguage(e.target.value));
+  $('language-select-start').addEventListener('change',e=>setLanguage(e.target.value));
   function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 
-  renderAtlas('all'); renderCharacters(); setAuthMode('login'); trySession(); updateMusicButton();
+  applyStaticLocale();refreshSpeechVoices();renderAtlas('all');renderCharacters();setAuthMode('login');trySession();updateMusicButton();
 })();

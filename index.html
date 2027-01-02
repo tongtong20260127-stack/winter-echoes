@@ -17,16 +17,17 @@
     <div class="start-shade" aria-hidden="true"></div>
     <header class="start-topline">
       <div class="start-brand"><span class="start-brand-mark">WE</span><span>WINTER ECHOES<small>ORIGINAL VISUAL NOVEL</small></span></div>
+      <select id="language-select-start" class="language-select" aria-label="Language"><option value="zh">中文</option><option value="en">English</option><option value="ja">日本語</option></select>
       <button id="splash-music-toggle" class="splash-music-toggle" type="button" aria-pressed="true" aria-label="关闭背景音乐" title="背景音乐：开启">♫ <span>音乐开启</span></button>
     </header>
     <main class="start-center">
       <p class="start-kicker"><span></span> A WINTER STORY · 2026 <span></span></p>
       <h1 class="start-title">雪落前的<br/><em>回声</em></h1>
-      <p class="start-subtitle">在初雪降临之前，与你一同寻找遗失的记忆。</p>
+      <p class="start-subtitle" id="start-subtitle">在初雪降临之前，与你一同寻找遗失的记忆。</p>
       <button id="start-game-button" class="start-game-button" type="button">
         <span class="start-button-label">启动游戏</span><span class="start-button-arrow" aria-hidden="true">→</span>
       </button>
-      <p class="start-hint">CLICK TO BEGIN <span>·</span> PRESS START</p>
+      <p class="start-hint" id="start-hint">CLICK TO BEGIN <span>·</span> PRESS START</p>
     </main>
     <footer class="start-footer"><span>THE WINTER ARCHIVE</span><span>KNOWLEDGE · MEMORY · CONNECTION</span><span>© 2026 WINTER ECHOES</span></footer>
     <div class="start-snow start-snow-a" aria-hidden="true"></div><div class="start-snow start-snow-b" aria-hidden="true"></div>
@@ -37,10 +38,10 @@
       <div class="auth-copy">
         <p class="eyebrow">A STORY OF KNOWLEDGE & TEAMWORK</p>
         <h1>雪落前的<br/><em>回声</em></h1>
-        <p class="auth-lead">十二月，校园里最后一场冬季展演即将开始。<br/>五位同伴与男主潼潼、一份遗失的档案，以及等待被重新点亮的知识。</p>
+        <p class="auth-lead" id="auth-lead">十二月，校园里最后一场冬季展演即将开始。<br/>五位同伴与男主潼潼、一份遗失的档案，以及等待被重新点亮的知识。</p>
         <div class="auth-art-caption"><span>CHAPTER 01</span><span>THE WINTER ARCHIVE</span><span>12.18 — 12.24</span></div>
       </div>
-      <div class="auth-bottom-note">原创视觉小说 × 跨学科知识挑战</div>
+      <div class="auth-bottom-note" id="auth-bottom-note">原创视觉小说 × 跨学科知识挑战</div>
     </div>
     <div class="auth-panel-wrap">
       <section class="auth-panel">
@@ -68,7 +69,7 @@
     <header class="topbar">
       <button class="brand-button" data-view="home"><span class="brand-mark small-mark">WE</span><span><b>WINTER ECHOES</b><small>雪落前的回声</small></span></button>
       <div class="topbar-center"><span class="season-dot"></span> WINTER ARCHIVE <span class="topbar-separator">/</span> <span id="top-chapter">PROLOGUE</span></div>
-      <div class="topbar-right"><span class="save-indicator"><i></i> 本地存档</span><button class="icon-button" id="sound-button" title="动态雪景效果开关" aria-label="动态雪景效果开关" aria-pressed="true">✧</button><button class="icon-button music-button" id="music-button" title="背景音乐：开启" aria-label="关闭背景音乐" aria-pressed="true">♫</button><button class="user-chip" id="user-menu"><span class="user-avatar" id="user-avatar">T</span><span id="user-label">玩家</span><span class="chevron">⌄</span></button></div>
+      <div class="topbar-right"><select id="language-select" class="language-select" aria-label="Language"><option value="zh">中文</option><option value="en">English</option><option value="ja">日本語</option></select><span class="save-indicator"><i></i> 本地存档</span><button class="icon-button" id="sound-button" title="动态雪景效果开关" aria-label="动态雪景效果开关" aria-pressed="true">✧</button><button class="icon-button music-button" id="music-button" title="背景音乐：开启" aria-label="关闭背景音乐" aria-pressed="true">♫</button><button class="user-chip" id="user-menu"><span class="user-avatar" id="user-avatar">T</span><span id="user-label">玩家</span><span class="chevron">⌄</span></button></div>
     </header>
 
     <div class="app-layout">
@@ -80,20 +81,20 @@
         </div>
         <p class="nav-label">MAIN MENU</p>
         <nav class="side-nav">
-          <button class="nav-item active" data-view="home"><span>⌂</span> 总览 <small>HOME</small></button>
-          <button class="nav-item" data-view="story"><span>▤</span> 故事章节 <small>STORY</small></button>
-          <button class="nav-item" data-view="atlas"><span>◈</span> 知识图鉴 <small>ATLAS</small></button>
-          <button class="nav-item" data-view="characters"><span>♧</span> 人物档案 <small>CAST</small></button>
-          <button class="nav-item" data-view="records"><span>⌁</span> 学习记录 <small>RECORDS</small></button>
+          <button class="nav-item active" data-view="home"><span>⌂</span><span class="nav-name">总览</span> <small>HOME</small></button>
+          <button class="nav-item" data-view="story"><span>▤</span><span class="nav-name">故事章节</span> <small>STORY</small></button>
+          <button class="nav-item" data-view="atlas"><span>◈</span><span class="nav-name">知识图鉴</span> <small>ATLAS</small></button>
+          <button class="nav-item" data-view="characters"><span>♧</span><span class="nav-name">人物档案</span> <small>CAST</small></button>
+          <button class="nav-item" data-view="records"><span>⌁</span><span class="nav-name">学习记录</span> <small>RECORDS</small></button>
         </nav>
-        <div class="sidebar-bottom"><div class="sidebar-quote">“重要的不是把答案背下来，而是找到它们彼此连接的方式。”</div><button class="logout-button" id="logout-button">↪ 退出当前档案</button></div>
+        <div class="sidebar-bottom"><div class="sidebar-quote" id="sidebar-quote">“重要的不是把答案背下来，而是找到它们彼此连接的方式。”</div><button class="logout-button" id="logout-button">↪ 退出当前档案</button></div>
       </aside>
 
       <main class="main-content">
         <section id="view-home" class="view active-view">
-          <div class="welcome-row"><div><p class="eyebrow">DECEMBER 18 · SCHOOL FESTIVAL</p><h2>欢迎回来，<span id="welcome-name">记录员</span>。</h2><p class="muted">冬日的篇章还在继续。准备好和大家一起整理那份遗失的档案了吗？</p></div><div class="weather-pill"><span>❄</span> 校园 · 初雪将至</div></div>
+          <div class="welcome-row"><div><p class="eyebrow">DECEMBER 18 · SCHOOL FESTIVAL</p><h2>欢迎回来，<span id="welcome-name">记录员</span>。</h2><p class="muted" id="home-intro">冬日的篇章还在继续。准备好和大家一起整理那份遗失的档案了吗？</p></div><div class="weather-pill" id="weather-pill"><span>❄</span> <span id="weather-text">校园 · 初雪将至</span></div></div>
           <div class="hero-card">
-            <div class="hero-overlay"></div><div class="hero-content"><span class="hero-kicker">MAIN STORY · SEASON 01</span><h1>雪落前的<br/><em>回声</em></h1><p>六位伙伴，一场展演，一份等待被拼合的知识档案。<br/>在故事的分岔处作出选择，用所学点亮冬日。</p><button class="button button-light" id="continue-story">继续故事 <span>→</span></button></div><div class="hero-stamp">WINTER<br/><b>ARCHIVE</b><small>NO. 001</small></div><div class="hero-bottom"><span>PROLOGUE — CHAPTER 05</span><span>5 KNOWLEDGE MISSIONS</span><span>BRANCHING STORY</span></div>
+            <div class="hero-overlay"></div><div class="hero-content"><span class="hero-kicker">MAIN STORY · SEASON 01</span><h1>雪落前的<br/><em>回声</em></h1><p id="hero-description">六位伙伴，一场展演，一份等待被拼合的知识档案。<br/>在故事的分岔处作出选择，用所学点亮冬日。</p><button class="button button-light" id="continue-story">继续故事 <span>→</span></button></div><div class="hero-stamp">WINTER<br/><b>ARCHIVE</b><small>NO. 001</small></div><div class="hero-bottom"><span>PROLOGUE — CHAPTER 05</span><span>5 KNOWLEDGE MISSIONS</span><span>BRANCHING STORY</span></div>
           </div>
           <div class="section-heading"><div><p class="eyebrow">YOUR JOURNEY</p><h3>本次旅程</h3></div><button class="text-button" data-view="records">查看全部记录 →</button></div>
           <div class="dashboard-grid">
@@ -134,16 +135,16 @@
         </section>
 
         <section id="view-atlas" class="view">
-          <div class="page-heading"><div><p class="eyebrow">KNOWLEDGE ATLAS</p><h2>知识图鉴</h2><p class="muted">把故事里遇见的知识点整理成可以反复查阅的地图。</p></div><div class="atlas-total"><strong id="atlas-total-count">12</strong><span>FIELD NOTES</span></div></div>
+          <div class="page-heading"><div><p class="eyebrow">KNOWLEDGE ATLAS</p><h2>知识图鉴</h2><p class="muted">把故事里遇见的知识点整理成可以反复查阅的地图。</p></div><div class="atlas-total"><strong id="atlas-total-count">16</strong><span>FIELD NOTES</span></div></div>
           <div class="filter-row" id="atlas-filters"><button class="filter-chip active" data-filter="all">全部领域</button><button class="filter-chip" data-filter="math">数学</button><button class="filter-chip" data-filter="physics">物理</button><button class="filter-chip" data-filter="chemistry">化学</button><button class="filter-chip" data-filter="biology">生物</button><button class="filter-chip" data-filter="english">英语</button><button class="filter-chip" data-filter="chinese">语文</button><button class="filter-chip" data-filter="history">历史</button><button class="filter-chip" data-filter="geography">地理</button><button class="filter-chip" data-filter="politics">政治</button></div>
           <div class="atlas-grid" id="atlas-grid"></div>
-          <div class="source-note"><span>↗</span><div><strong>与原知识库相连</strong><p>图鉴中的“查看原笔记”会打开你的 Tong's Knowledge Base 对应知识页。题目与讲解为本游戏原创整理。</p></div><a href="https://tongtong20260127-stack.github.io/" target="_blank" rel="noopener">打开知识库首页</a></div>
+          <div class="source-note"><span>↗</span><div><strong id="source-note-title">与原知识库相连</strong><p id="source-note-copy">图鉴中的“查看原笔记”会打开你的 Tong's Knowledge Base 对应知识页。题目与讲解为本游戏原创整理。</p></div><a href="https://tongtong20260127-stack.github.io/" target="_blank" rel="noopener">打开知识库首页</a></div>
         </section>
 
         <section id="view-characters" class="view">
           <div class="page-heading"><div><p class="eyebrow">CHARACTER ARCHIVE</p><h2>人物档案</h2><p class="muted">五位同伴与男主潼潼，各自带来一种看待问题的方式。</p></div><div class="atlas-total"><strong>06</strong><span>CAST MEMBERS</span></div></div>
           <div class="character-grid" id="character-grid"></div>
-          <p class="character-footnote">以上人物均为本游戏原创虚构角色。故事中的关系以同学情谊、团队协作与共同成长为主。</p>
+          <p class="character-footnote" id="character-footnote">以上人物均为本游戏原创虚构角色。故事中的关系以同学情谊、团队协作与共同成长为主。</p>
         </section>
 
         <section id="view-records" class="view">
@@ -166,6 +167,8 @@
   <div id="practice-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="practice-title"><div class="modal-backdrop" data-close-modal="true"></div><div class="modal-card"><button class="modal-close" id="practice-close" aria-label="关闭">×</button><div class="interaction-kicker">QUICK REVIEW</div><span id="practice-topic" class="topic-tag">MATHEMATICS</span><h3 id="practice-title">快速练习</h3><p id="practice-context" class="muted"></p><div id="practice-options" class="quiz-options"></div><div id="practice-feedback" class="quiz-feedback hidden"><strong id="practice-feedback-title"></strong><p id="practice-feedback-text"></p><a id="practice-feedback-link" target="_blank" rel="noopener">打开知识原笔记 ↗</a></div><div class="modal-actions"><button class="button button-outline" id="practice-another">再来一题</button><button class="button button-primary" id="practice-done">完成</button></div></div></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <audio id="background-music" preload="none" playsinline></audio>
+  <script src="./locales-content.js"></script>
+  <script src="./locales-ui.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

@@ -1,9 +1,9 @@
-/* Winter Echoes v1.12 offline image cache. Scope-safe for Vercel and GitHub Pages. */
-const VERSION = 'v1.12';
+/* Winter Echoes v1.13 multilingual cache. Scope-safe for Vercel and GitHub Pages. */
+const VERSION = 'v1.13';
 const SHELL_CACHE = `winter-echoes-shell-${VERSION}`;
 const IMAGE_CACHE = `winter-echoes-images-${VERSION}`;
 const BASE_URL = new URL('./', self.registration.scope);
-const SHELL_FILES = ['index.html', 'styles.css', 'app.js'].map(file => new URL(file, BASE_URL).href);
+const SHELL_FILES = ['index.html', 'styles.css', 'locales-content.js', 'locales-ui.js', 'app.js'].map(file => new URL(file, BASE_URL).href);
 const INDEX_URL = new URL('index.html', BASE_URL).href;
 const ASSETS_PATH = new URL('assets/', BASE_URL).pathname;
 

@@ -1,0 +1,16 @@
+《雪落前的回声》v1.13 三语版上传说明
+
+GitHub Pages：
+1. 解压 ZIP。
+2. 把解压目录里的全部文件和 assets 文件夹上传到仓库 main 分支根目录，选择覆盖同名文件。
+3. 特别确认 locales-content.js 和 locales-ui.js 也上传了；不要只上传 app.js。
+4. 保留 assets/audio、assets/characters、assets/scenes 目录结构。
+5. 等 GitHub Pages 部署完成后，重新打开网站。首次更新请保持联网并刷新一次。
+
+Vercel：
+将解压后的整个文件夹（或 ZIP）作为一个静态项目部署；不要单独上传 index.html。无需构建命令。
+
+语言：启动页和游戏顶部都可切换中文 / English / 日本語。原有本地存档结构保留。
+语音：程序会请求当前语言的系统语音（中文 zh-CN、英语 en-US、日语 ja-JP）。声音取决于设备是否安装对应语音；若没有，系统可能回退或无法朗读该语种。
+
+注意：不要清除浏览器网站数据，以免删除本机保存的玩家档案和进度。
